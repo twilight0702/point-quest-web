@@ -1,28 +1,42 @@
 import { request } from '../http'
-import type { Paginated, PageParams, Task } from '../types'
+import type { PageResult, Task, TaskSubmission, TaskSubmissionRequest } from '../types'
 
-export function fetchTasks(params?: PageParams & { status?: string; category?: string }) {
-  return request<Paginated<Task>>({ url: '/tasks', method: 'GET', params })
+export interface TaskListParams {
+  page?: number
+  size?: number
+  status?: string
 }
 
-export function fetchTaskDetail(id: number | string) {
-  return request<Task>({ url: `/tasks/${id}`, method: 'GET' })
+export function fetchTasks(params?: TaskListParams) {
+  return request<PageResult<Task>>({ url: '/tasks', method: 'GET', params })
 }
 
-export interface SubmissionPayload {
-  taskId: number | string
-  description: string
-  proofUrl: string
+export function fetchTaskDetail(taskNo: string) {
+  return request<Task>({ url: `/tasks/${taskNo}`, method: 'GET' })
 }
 
-export function submitTaskProof(taskId: number | string, data: SubmissionPayload) {
-  return request<null>({ url: `/tasks/${taskId}/submissions`, method: 'POST', data })
+export function submitTaskProof(
+  taskNo: string,
+  data: TaskSubmissionRequest,
+) {
+  return request<TaskSubmission>({
+    url: `/tasks/${taskNo}/submissions`,
+    method: 'POST',
+    data,
+  })
 }
 
-export function fetchMySubmissions(params?: PageParams) {
-  return request<Paginated<Record<string, unknown>>>({
+export function fetchMySubmissions(params?: { page?: number; size?: number; status?: string }) {
+  return request<PageResult<TaskSubmission>>({
     url: '/me/submissions',
     method: 'GET',
     params,
+  })
+}
+
+export function fetchMySubmissionDetail(submissionNo: string) {
+  return request<TaskSubmission>({
+    url: `/me/submissions/${submissionNo}`,
+    method: 'GET',
   })
 }

@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { useAuthStore } from '../stores/auth'
 
 const route = useRoute()
 const isNavOpen = ref(false)
+const authStore = useAuthStore()
 
 const links = computed(() => [
   { label: 'Home', to: '/' },
@@ -13,9 +15,11 @@ const links = computed(() => [
   { label: 'Cart', to: '/cart' },
   { label: 'Messages', to: '/messages' },
   { label: 'Points', to: '/points' },
+  { label: 'Profile', to: '/profile' },
 ])
 
 const isActive = (path: string) => route.path.startsWith(path)
+const displayName = computed(() => authStore.user?.username || authStore.user?.email || '')
 </script>
 
 <template>
@@ -48,8 +52,13 @@ const isActive = (path: string) => route.path.startsWith(path)
       </nav>
 
       <div class="header__actions">
-        <router-link to="/login" class="text-link">Login</router-link>
-        <router-link to="/register" class="primary-btn">Register</router-link>
+        <template v-if="displayName">
+          <span class="user-pill">{{ displayName }}</span>
+        </template>
+        <template v-else>
+          <router-link to="/login" class="text-link">Login</router-link>
+          <router-link to="/register" class="primary-btn">Register</router-link>
+        </template>
       </div>
     </div>
   </header>
@@ -126,6 +135,16 @@ const isActive = (path: string) => route.path.startsWith(path)
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  background: #f1f5f9;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #111827;
 }
 
 .text-link {

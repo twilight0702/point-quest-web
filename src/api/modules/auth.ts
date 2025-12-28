@@ -1,17 +1,12 @@
 import { request } from '../http'
-import type { UserInfo } from '../types'
-
-export interface LoginPayload {
-  username: string
-  password: string
-}
+import type { AuthResult, LoginPayload, RegisterPayload, UserInfo } from '../types'
 
 export function apiLogin(data: LoginPayload) {
-  return request<UserInfo>({ url: '/auth/login', method: 'POST', data })
+  return request<AuthResult>({ url: '/auth/login', method: 'POST', data })
 }
 
-export function apiRegister(data: LoginPayload) {
-  return request<null>({ url: '/auth/register', method: 'POST', data })
+export function apiRegister(data: RegisterPayload) {
+  return request<AuthResult>({ url: '/auth/register', method: 'POST', data })
 }
 
 export function apiLogout() {

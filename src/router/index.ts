@@ -11,7 +11,7 @@ const routes: RouteRecordRaw[] = [
   },
   { path: '/tasks', name: 'tasks', component: () => import('../views/TasksView.vue') },
   {
-    path: '/task/:id',
+    path: '/task/:taskNo',
     name: 'task-detail',
     component: () => import('../views/TaskDetailView.vue'),
   },
@@ -25,6 +25,18 @@ const routes: RouteRecordRaw[] = [
     path: '/points',
     name: 'points',
     component: () => import('../views/PointsView.vue'),
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/profile',
+    name: 'profile',
+    component: () => import('../views/UserSubmissionsView.vue'),
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/profile/submission/:submissionNo',
+    name: 'submission-detail',
+    component: () => import('../views/UserSubmissionDetailView.vue'),
     meta: { requiresAuth: true },
   },
   { path: '/pools', name: 'pools', component: () => import('../views/PoolsView.vue') },
