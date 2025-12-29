@@ -1,5 +1,5 @@
 import { request } from '../http'
-import type { PageParams, PageResult, Pool } from '../types'
+import type { PageParams, PageResult, Pool, PoolDrawResult } from '../types'
 
 function withPageDefaults(params?: PageParams) {
   const { page = 1, size = 10, ...rest } = params || {}
@@ -12,4 +12,8 @@ export function fetchPools(params?: PageParams) {
 
 export function fetchPoolDetail(poolNo: string) {
   return request<Pool>({ url: `/pools/${poolNo}`, method: 'GET' })
+}
+
+export function drawFromPool(poolNo: string) {
+  return request<PoolDrawResult>({ url: `/pools/${poolNo}/draw`, method: 'POST' })
 }

@@ -1,14 +1,15 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { fetchPoolDetail, type Pool } from '../api'
-import { useCartStore } from '../stores/cart'
+import { drawFromPool, fetchPoolDetail, type Pool, type PoolDrawResult } from '../api'
 
 const route = useRoute()
-const cartStore = useCartStore()
 const pool = ref<Pool | null>(null)
 const loading = ref(false)
 const error = ref<string | null>(null)
+const drawError = ref<string | null>(null)
+const drawing = ref(false)
+const drawResult = ref<PoolDrawResult | null>(null)
 
 const poolNo = computed(() => String(route.params.poolNo || ''))
 
@@ -30,13 +31,16 @@ const items = computed(() =>
   (pool.value?.items ?? []).slice().sort((a, b) => a.sortNo - b.sortNo),
 )
 
-async function addToCart(rewardId: number) {
-  error.value = null
+async function draw() {
+  drawError.value = null
+  drawResult.value = null
+  drawing.value = true
   try {
-    await cartStore.add({ rewardId, quantity: 1 })
-    window.alert('已加入购物车')
+    drawResult.value = await drawFromPool(poolNo.value)
   } catch (err) {
-    error.value = (err as { message?: string })?.message || 'Failed to add to cart.'
+    drawError.value = (err as { message?: string })?.message || '抽卡失败'
+  } finally {
+    drawing.value = false
   }
 }
 
@@ -62,6 +66,26 @@ watch(poolNo, loadPool)
           <span>End: {{ pool.endAt || '-' }}</span>
         </div>
         <p class="muted">{{ pool.description || 'No description.' }}</p>
+
+        <div class="draw-box card">
+          <div class="draw-row">
+            <div>
+              <strong>抽卡</strong>
+              <div class="muted">POST /api/pools/{{ poolNo }}/draw</div>
+            </div>
+            <button class="btn btn-primary" type="button" :disabled="drawing" @click="draw">
+              {{ drawing ? '抽卡中...' : '抽一次' }}
+            </button>
+          </div>
+          <div v-if="drawError" class="error">{{ drawError }}</div>
+          <div v-if="drawResult" class="draw-result">
+            <div>Pool: {{ drawResult.poolNo }}</div>
+            <div>Reward: {{ drawResult.rewardName }} (#{{ drawResult.rewardNo }})</div>
+            <div>Point Cost: {{ drawResult.pointCost }}</div>
+            <div>Remaining Points: {{ drawResult.remainingPoints }}</div>
+          </div>
+        </div>
+
         <div class="grid grid-3">
           <div v-for="item in items" :key="item.rewardId" class="card reward">
             <div class="muted">#{{ item.rewardNo }}</div>
@@ -73,9 +97,6 @@ watch(poolNo, loadPool)
               <router-link class="btn btn-ghost" :to="`/reward/${item.rewardNo}`">
                 Detail
               </router-link>
-              <button class="btn btn-primary" type="button" @click="addToCart(item.rewardId)">
-                Add to cart
-              </button>
             </div>
           </div>
         </div>
@@ -113,5 +134,23 @@ watch(poolNo, loadPool)
 .error {
   color: #b42318;
   border-color: #f5c2c0;
+}
+
+.draw-box {
+  display: grid;
+  gap: 8px;
+}
+
+.draw-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.draw-result {
+  display: grid;
+  gap: 4px;
+  font-weight: 700;
 }
 </style>

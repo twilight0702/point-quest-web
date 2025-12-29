@@ -95,6 +95,15 @@ export interface Pool {
   items?: PoolItem[]
 }
 
+export interface PoolDrawResult {
+  poolNo: string
+  rewardId: number
+  rewardNo: string
+  rewardName: string
+  pointCost: number
+  remainingPoints: number
+}
+
 export interface Message {
   id: number
   title: string
