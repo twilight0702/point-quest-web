@@ -1,16 +1,33 @@
 import { request } from '../http'
-import type { Paginated, PageParams, Reward } from '../types'
+import type { PageParams, PageResult, Reward } from '../types'
 
-export function fetchRewards(params?: PageParams & { poolId?: number }) {
-  return request<Paginated<Reward>>({ url: '/rewards', method: 'GET', params })
+export interface RewardQuery extends PageParams {
+  keyword?: string
+  categoryId?: number
+  onlyInStock?: boolean
 }
 
-export function searchRewards(
-  params?: PageParams & { keyword?: string; category?: string; onlyAvailable?: boolean },
-) {
-  return request<Paginated<Reward>>({ url: '/rewards/search', method: 'GET', params })
+function withPageDefaults(params?: PageParams) {
+  const { page = 1, size = 10, ...rest } = params || {}
+  return { page, size, ...rest }
 }
 
-export function fetchRewardDetail(id: number | string) {
-  return request<Reward>({ url: `/rewards/${id}`, method: 'GET' })
+export function fetchRewards(params?: RewardQuery) {
+  return request<PageResult<Reward>>({
+    url: '/rewards',
+    method: 'GET',
+    params: withPageDefaults(params),
+  })
+}
+
+export function searchRewards(params?: RewardQuery) {
+  return request<PageResult<Reward>>({
+    url: '/rewards/search',
+    method: 'GET',
+    params: withPageDefaults(params),
+  })
+}
+
+export function fetchRewardDetail(rewardNo: string) {
+  return request<Reward>({ url: `/rewards/${rewardNo}`, method: 'GET' })
 }

@@ -11,8 +11,8 @@ export interface ApiError {
 
 export interface PageParams {
   page?: number
-  pageSize?: number
   size?: number
+  pageSize?: number
 }
 
 export interface Paginated<T> {
@@ -59,8 +59,40 @@ export interface AuthResult {
 export interface Reward {
   id: number
   name: string
+  rewardNo: string
+  description?: string
   pointCost: number
+  status: string
   stock: number
+  categoryIds?: number[]
+  categoryNames?: string[]
+  createdAt?: string
+  updatedAt?: string
+}
+
+export interface PoolItem {
+  rewardId: number
+  rewardName: string
+  rewardNo: string
+  pointCost: number
+  rewardStatus: string
+  sortNo: number
+  weight: number
+}
+
+export interface Pool {
+  id: number
+  poolNo: string
+  title: string
+  description: string
+  pointCost: number
+  startAt: string
+  endAt: string
+  status: string
+  type: string
+  createdAt: string
+  updatedAt: string
+  items?: PoolItem[]
 }
 
 export interface Message {
@@ -88,26 +120,30 @@ export interface Task {
   isDel: number
 }
 
-export interface TaskSubmission {
-  id: number
-  submissionNo?: string
-  submission_no?: string
-  taskId?: number
-  task_id?: number
-  userId?: number
-  user_id?: number
-  evidenceUrl?: string
-  evidence_url?: string
+export interface TaskSubmissionRequest {
   evidenceText?: string
-  evidence_text?: string
-  status: TaskStatus
-  createdAt?: string
-  created_at?: string
-  updatedAt?: string
-  updated_at?: string
 }
 
-export interface TaskSubmissionRequest {
-  evidenceUrl?: string
+export interface TaskSubmissionCreation {
+  submissionNo: string
+  status: TaskStatus
+}
+
+export interface TaskSubmissionSummary {
+  submissionNo: string
+  taskNo: string
+  taskTitle: string
+  pointReward: number
+  status: TaskStatus
+  createAt?: string
+}
+
+export interface TaskSubmissionDetail {
+  submissionNo: string
+  status: TaskStatus
+  taskNo: string
+  evidencePreviewUrls?: string[]
   evidenceText?: string
 }
+
+export type PageSubmissions = PageResult<TaskSubmissionSummary> & { pages?: number }

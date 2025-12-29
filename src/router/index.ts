@@ -41,14 +41,14 @@ const routes: RouteRecordRaw[] = [
   },
   { path: '/pools', name: 'pools', component: () => import('../views/PoolsView.vue') },
   {
-    path: '/pool/:id',
+    path: '/pool/:poolNo',
     name: 'pool-detail',
     component: () => import('../views/PoolDetailView.vue'),
   },
   { path: '/shop', name: 'shop', component: () => import('../views/ShopView.vue') },
   { path: '/search', name: 'search', component: () => import('../views/ShopView.vue') },
   {
-    path: '/reward/:id',
+    path: '/reward/:rewardNo',
     name: 'reward-detail',
     component: () => import('../views/RewardDetailView.vue'),
   },

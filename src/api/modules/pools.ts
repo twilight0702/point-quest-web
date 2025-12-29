@@ -1,20 +1,15 @@
 import { request } from '../http'
-import type { Paginated, PageParams, Reward } from '../types'
+import type { PageParams, PageResult, Pool } from '../types'
 
-export interface Pool {
-  id: number
-  name: string
-  status: string
+function withPageDefaults(params?: PageParams) {
+  const { page = 1, size = 10, ...rest } = params || {}
+  return { page, size, ...rest }
 }
 
 export function fetchPools(params?: PageParams) {
-  return request<Paginated<Pool>>({ url: '/pools', method: 'GET', params })
+  return request<PageResult<Pool>>({ url: '/pools', method: 'GET', params: withPageDefaults(params) })
 }
 
-export function fetchPoolDetail(id: number | string) {
-  return request<Pool>({ url: `/pools/${id}`, method: 'GET' })
-}
-
-export function fetchPoolItems(id: number | string) {
-  return request<Paginated<Reward>>({ url: `/pools/${id}/items`, method: 'GET' })
+export function fetchPoolDetail(poolNo: string) {
+  return request<Pool>({ url: `/pools/${poolNo}`, method: 'GET' })
 }

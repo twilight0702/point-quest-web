@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { fetchMySubmissions, type ApiError, type TaskStatus, type TaskSubmission } from '../api'
+import { fetchMySubmissions, type ApiError, type TaskStatus, type TaskSubmissionSummary } from '../api'
 
 const router = useRouter()
 
-const submissions = ref<TaskSubmission[]>([])
+const submissions = ref<TaskSubmissionSummary[]>([])
 const total = ref(0)
 const page = ref(1)
 const size = ref(10)
@@ -26,19 +26,19 @@ function statusClass(status: TaskStatus) {
   return `status-${safe || 'unknown'}`
 }
 
-function getSubmissionNo(submission: TaskSubmission) {
-  return submission.submission_no || submission.submissionNo
+function getSubmissionNo(submission: TaskSubmissionSummary) {
+  return submission.submissionNo
 }
 
-function getTaskId(submission: TaskSubmission) {
-  return submission.taskId ?? submission.task_id ?? '-'
+function getTaskTitle(submission: TaskSubmissionSummary) {
+  return submission.taskTitle || submission.taskNo || '-'
 }
 
-function getCreated(submission: TaskSubmission) {
-  return submission.createdAt || submission.created_at || 'N/A'
+function getCreated(submission: TaskSubmissionSummary) {
+  return submission.createAt || 'N/A'
 }
 
-function viewDetail(submission: TaskSubmission) {
+function viewDetail(submission: TaskSubmissionSummary) {
   const submissionNo = getSubmissionNo(submission)
   if (!submissionNo) return
   router.push({ name: 'submission-detail', params: { submissionNo } })
@@ -97,17 +97,15 @@ onMounted(loadData)
       <div v-else-if="errorMessage" class="error">{{ errorMessage }}</div>
       <div v-else-if="!submissions.length" class="muted">No submissions yet</div>
       <div v-else class="list">
-        <article v-for="item in submissions" :key="getSubmissionNo(item) || item.id" class="submission card">
+        <article v-for="item in submissions" :key="getSubmissionNo(item)" class="submission card">
           <header class="submission__header">
             <div>
-              <div class="muted">#{{ getSubmissionNo(item) || item.id }}</div>
-              <div class="title">Task {{ getTaskId(item) }}</div>
+              <div class="muted">#{{ getSubmissionNo(item) }}</div>
+              <div class="title">{{ getTaskTitle(item) }}</div>
             </div>
             <div :class="['pill', statusClass(item.status)]">{{ formatStatus(item.status) }}</div>
           </header>
-          <p class="muted ellipsis">
-            Evidence: {{ item.evidenceText || item.evidence_text || item.evidenceUrl || item.evidence_url || 'N/A' }}
-          </p>
+          <p class="muted ellipsis">Task No: {{ item.taskNo }} · Reward +{{ item.pointReward }} pts</p>
           <footer class="submission__footer">
             <span class="muted">Created: {{ getCreated(item) }}</span>
             <button class="btn btn-ghost" type="button" @click="viewDetail(item)">View detail</button>

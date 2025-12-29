@@ -1,44 +1,119 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
+import { fetchRewards, searchRewards, type Reward } from '../api'
+import { useCartStore } from '../stores/cart'
 
+const cartStore = useCartStore()
 const filters = ref({
   keyword: '',
-  category: 'all',
-  onlyAvailable: true,
+  categoryId: '',
+  onlyInStock: true,
 })
+const rewards = ref<Reward[]>([])
+const loading = ref(false)
+const total = ref(0)
+const page = ref(1)
+const size = ref(9)
+const error = ref<string | null>(null)
+
+function buildParams() {
+  return {
+    page: page.value,
+    size: size.value,
+    keyword: filters.value.keyword || undefined,
+    categoryId: filters.value.categoryId ? Number(filters.value.categoryId) : undefined,
+    onlyInStock: filters.value.onlyInStock,
+  }
+}
+
+async function loadRewards() {
+  loading.value = true
+  error.value = null
+  try {
+    const res = await searchRewards(buildParams())
+    rewards.value = res.records ?? []
+    total.value = res.total ?? 0
+  } catch (err) {
+    // fallback to /rewards if search endpoint is not available
+    try {
+      const res = await fetchRewards(buildParams())
+      rewards.value = res.records ?? []
+      total.value = res.total ?? 0
+    } catch (fallbackErr) {
+      rewards.value = []
+      total.value = 0
+      error.value =
+        (fallbackErr as { message?: string })?.message ||
+        (err as { message?: string })?.message ||
+        'Failed to load rewards.'
+    }
+  } finally {
+    loading.value = false
+  }
+}
+
+function triggerSearch() {
+  page.value = 1
+  loadRewards()
+}
+
+async function addToCart(reward: Reward) {
+  error.value = null
+  try {
+    await cartStore.add({ rewardId: reward.id, quantity: 1 })
+    window.alert('已加入购物车')
+  } catch (err) {
+    error.value = (err as { message?: string })?.message || 'Failed to add to cart.'
+  }
+}
+
+onMounted(loadRewards)
 </script>
 
 <template>
   <section class="stack">
     <div class="section-title">
       <h2>Shop / Search</h2>
-      <span class="hint">Keyword search, category filter, only-show-in-stock.</span>
+      <span class="hint">Backed by /api/rewards and /api/rewards/search (page, size, keyword, categoryId, onlyInStock).</span>
     </div>
     <div class="card search">
       <div class="search__controls">
-        <input v-model="filters.keyword" placeholder="Search reward name/code/category" />
-        <select v-model="filters.category">
-          <option value="all">All categories</option>
-          <option value="tech">Tech</option>
-          <option value="gift">Gift</option>
-        </select>
+        <input v-model="filters.keyword" placeholder="Search reward name or number" />
+        <input
+          v-model="filters.categoryId"
+          type="number"
+          min="0"
+          step="1"
+          placeholder="Category ID (optional)"
+        />
         <label class="checkbox">
-          <input v-model="filters.onlyAvailable" type="checkbox" />
-          Only available
+          <input v-model="filters.onlyInStock" type="checkbox" />
+          Only in stock
         </label>
-        <button class="btn btn-primary" type="button">Search</button>
+        <button class="btn btn-primary" type="button" @click="triggerSearch">Search</button>
       </div>
-      <div class="grid grid-3">
-        <div v-for="i in 6" :key="i" class="card item">
-          <div class="muted">Reward #{{ i }}</div>
-          <div class="item__title">Reward name {{ i }}</div>
-          <div class="muted">Points: 260 · Stock: 8</div>
+      <div v-if="loading">Loading rewards...</div>
+      <div v-else-if="error" class="error">{{ error }}</div>
+      <div v-else-if="!rewards.length" class="muted">No rewards found.</div>
+      <div v-else class="grid grid-3">
+        <div v-for="reward in rewards" :key="reward.rewardNo" class="card item">
+          <div class="muted">#{{ reward.rewardNo }}</div>
+          <div class="item__title">{{ reward.name }}</div>
+          <div class="muted">Points: {{ reward.pointCost }} | Stock: {{ reward.stock }}</div>
           <div class="item__actions">
-            <router-link class="btn btn-ghost" :to="`/reward/${i}`">Detail</router-link>
-            <button class="btn btn-primary" type="button">Add to cart</button>
+            <router-link class="btn btn-ghost" :to="`/reward/${reward.rewardNo}`">Detail</router-link>
+            <button
+              class="btn btn-primary"
+              type="button"
+              :disabled="reward.stock <= 0"
+              @click="addToCart(reward)"
+            >
+              Add to cart
+            </button>
           </div>
         </div>
       </div>
+      <div class="muted">Total: {{ total }}</div>
     </div>
   </section>
 </template>
@@ -81,5 +156,10 @@ select {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+.error {
+  color: #b42318;
+  font-weight: 700;
 }
 </style>

@@ -2,21 +2,27 @@ import { request } from '../http'
 
 export interface CartItem {
   rewardId: number
-  name?: string
-  pointCost?: number
+  rewardNo: string
+  name: string
+  pointCost: number
   quantity: number
+  stock: number
+  status: string
+  available: boolean
+  linePoints: number
 }
 
 export interface CartSnapshot {
   items: CartItem[]
   totalPoints: number
+  totalQuantity: number
 }
 
 export function fetchCart() {
   return request<CartSnapshot>({ url: '/cart', method: 'GET' })
 }
 
-export function addCartItem(data: CartItem) {
+export function addCartItem(data: { rewardId: number; quantity: number }) {
   return request<CartSnapshot>({ url: '/cart/items', method: 'POST', data })
 }
 

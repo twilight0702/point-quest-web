@@ -1,5 +1,13 @@
 import { request } from '../http'
-import type { PageResult, Task, TaskSubmission, TaskSubmissionRequest } from '../types'
+import type {
+  PageResult,
+  Task,
+  TaskSubmissionCreation,
+  TaskSubmissionDetail,
+  TaskSubmissionRequest,
+  TaskSubmissionSummary,
+  PageSubmissions,
+} from '../types'
 
 export interface TaskListParams {
   page?: number
@@ -19,15 +27,26 @@ export function submitTaskProof(
   taskNo: string,
   data: TaskSubmissionRequest,
 ) {
-  return request<TaskSubmission>({
+  return request<TaskSubmissionCreation>({
     url: `/tasks/${taskNo}/submissions`,
     method: 'POST',
     data,
   })
 }
 
+export function uploadSubmissionFiles(submissionNo: string, files: File[]) {
+  const formData = new FormData()
+  files.forEach((file) => formData.append('files', file))
+  return request<void>({
+    url: `/tasks/${submissionNo}/uploads`,
+    method: 'POST',
+    data: formData,
+    headers: { 'Content-Type': 'multipart/form-data' },
+  })
+}
+
 export function fetchMySubmissions(params?: { page?: number; size?: number; status?: string }) {
-  return request<PageResult<TaskSubmission>>({
+  return request<PageSubmissions>({
     url: '/me/submissions',
     method: 'GET',
     params,
@@ -35,7 +54,7 @@ export function fetchMySubmissions(params?: { page?: number; size?: number; stat
 }
 
 export function fetchMySubmissionDetail(submissionNo: string) {
-  return request<TaskSubmission>({
+  return request<TaskSubmissionDetail>({
     url: `/me/submissions/${submissionNo}`,
     method: 'GET',
   })

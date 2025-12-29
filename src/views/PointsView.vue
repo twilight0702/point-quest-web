@@ -1,8 +1,8 @@
 ﻿<script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { fetchMySubmissions, type ApiError, type TaskStatus, type TaskSubmission } from '../api'
+import { fetchMySubmissions, type ApiError, type TaskStatus, type TaskSubmissionSummary } from '../api'
 
-const submissions = ref<TaskSubmission[]>([])
+const submissions = ref<TaskSubmissionSummary[]>([])
 const loading = ref(false)
 const errorMessage = ref('')
 
@@ -17,24 +17,20 @@ function statusClass(status: TaskStatus) {
   return `status-${safe || 'unknown'}`
 }
 
-function submissionKey(item: TaskSubmission) {
-  return item.submission_no || item.submissionNo || item.id
+function submissionKey(item: TaskSubmissionSummary) {
+  return item.submissionNo
 }
 
-function formatSubmissionNo(item: TaskSubmission) {
-  return item.submission_no || item.submissionNo || item.id || '-'
+function formatSubmissionNo(item: TaskSubmissionSummary) {
+  return item.submissionNo || '-'
 }
 
-function formatTaskId(item: TaskSubmission) {
-  return item.taskId ?? item.task_id ?? '-'
+function formatTask(item: TaskSubmissionSummary) {
+  return item.taskTitle || item.taskNo || '-'
 }
 
-function formatCreated(item: TaskSubmission) {
-  return item.createdAt || item.created_at || item.updatedAt || item.updated_at || 'Just now'
-}
-
-function formatEvidence(item: TaskSubmission) {
-  return item.evidenceText || item.evidence_text || item.evidenceUrl || item.evidence_url || 'N/A'
+function formatCreated(item: TaskSubmissionSummary) {
+  return item.createAt || 'N/A'
 }
 
 async function loadSubmissions() {
@@ -106,10 +102,10 @@ onMounted(loadSubmissions)
           <div :class="['delta', statusClass(item.status)]">{{ formatStatus(item.status) }}</div>
           <div>
             <div class="muted">{{ formatCreated(item) }}</div>
-            <div>Submission {{ formatSubmissionNo(item) }} - Task {{ formatTaskId(item) }}</div>
-            <div class="muted ellipsis">Evidence: {{ formatEvidence(item) }}</div>
+            <div>Submission {{ formatSubmissionNo(item) }} · {{ formatTask(item) }}</div>
+            <div class="muted ellipsis">+{{ item.pointReward }} pts</div>
           </div>
-          <div class="muted">ID {{ item.id }}</div>
+          <div class="muted">{{ item.taskNo }}</div>
         </div>
       </div>
     </div>
