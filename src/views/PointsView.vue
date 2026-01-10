@@ -57,7 +57,6 @@ onMounted(loadSubmissions)
   <section class="stack">
     <div class="section-title">
       <h2>积分中心</h2>
-      <span class="hint">查看余额与流水来源及收支。</span>
     </div>
     <div class="grid grid-3">
       <div class="card stat">
@@ -79,7 +78,6 @@ onMounted(loadSubmissions)
     <div class="card">
       <div class="section-title">
         <h3>积分流水</h3>
-        <span class="hint">按时间排序，显示变动值与来源。</span>
       </div>
       <div class="ledger">
         <div class="row" v-for="i in 4" :key="i">
@@ -96,7 +94,6 @@ onMounted(loadSubmissions)
     <div class="card">
       <div class="section-title">
         <h3>我的提交</h3>
-        <span class="hint">接口：/api/me/submissions</span>
       </div>
       <div v-if="loading" class="muted">提交加载中...</div>
       <div v-else-if="errorMessage" class="error">{{ errorMessage }}</div>

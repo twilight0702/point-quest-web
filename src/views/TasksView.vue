@@ -183,7 +183,6 @@ onMounted(() => {
   <section class="stack">
     <div class="section-title">
       <h2>任务</h2>
-      <span class="hint">从接口获取任务，支持分页与状态筛选</span>
     </div>
     <div class="card">
       <div class="toolbar">

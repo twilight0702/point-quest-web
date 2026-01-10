@@ -2,7 +2,6 @@
   <section class="stack">
     <div class="section-title">
       <h2>消息</h2>
-      <span class="hint">未读徽标、分页列表、标记已读。</span>
     </div>
     <div class="card">
       <div class="msg-row" v-for="i in 5" :key="i">

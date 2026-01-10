@@ -86,7 +86,6 @@ watch(
       <div>
         <h2>{{ reward?.name || '奖励详情' }}</h2>
       </div>
-      <div class="hint">数据来自 /api/rewards/{rewardNo}</div>
     </div>
     <div v-if="loading">奖励加载中...</div>
     <div v-else>

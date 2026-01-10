@@ -2,7 +2,6 @@
   <section class="stack">
     <div class="section-title">
       <h2>后台订单</h2>
-      <span class="hint">查看订单列表、状态与详情。</span>
     </div>
     <div class="card">
       <div class="order-row head">

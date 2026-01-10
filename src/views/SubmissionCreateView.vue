@@ -155,7 +155,6 @@ onBeforeUnmount(() => {
   <section class="card stack">
     <div class="section-title">
       <h2>提交证明</h2>
-      <span class="hint">接口：/api/tasks/{taskNo}/submissions</span>
     </div>
 
     <p v-if="!hasTask" class="muted">请从任务详情进入此页面后提交。</p>

@@ -2,7 +2,6 @@
   <section class="stack">
     <div class="section-title">
       <h2>后台奖池</h2>
-      <span class="hint">创建/编辑奖池，管理奖池条目与排序。</span>
     </div>
     <div class="card">
       <div class="muted">配置奖池元数据与奖励条目。</div>

@@ -26,7 +26,6 @@ onMounted(loadPools)
   <section class="stack">
     <div class="section-title">
       <h2>奖池</h2>
-      <span class="hint">来自 /api/pools（分页，包含奖池条目）。</span>
     </div>
     <div v-if="loading" class="card">奖池加载中...</div>
     <div v-else-if="error" class="card error">{{ error }}</div>

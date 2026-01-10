@@ -2,7 +2,6 @@
   <section class="stack">
     <div class="section-title">
       <h2>后台提交审核</h2>
-      <span class="hint">审核待提交，批准/驳回并附带评语与积分。</span>
     </div>
     <div class="card">
       <div class="muted">列表展示待审核提交及详情。</div>

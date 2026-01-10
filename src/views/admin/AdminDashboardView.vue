@@ -2,7 +2,6 @@
   <section class="stack">
     <div class="section-title">
       <h2>后台概览</h2>
-      <span class="hint">任务、提交、奖励、奖池、消息、订单快捷入口。</span>
     </div>
     <div class="grid grid-3">
       <router-link to="/admin/tasks" class="card admin-card">任务</router-link>

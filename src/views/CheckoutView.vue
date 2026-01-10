@@ -44,13 +44,11 @@ onMounted(loadCartIfNeeded)
   <section class="stack">
     <div class="section-title">
       <h2>结算</h2>
-      <span class="hint">接口：/api/checkout/submit，请求体包含收货地址。</span>
     </div>
 
     <div class="card stack">
       <div class="section-title">
         <h3>订单信息</h3>
-        <span class="hint">购物车快照 + 总积分</span>
       </div>
       <div v-if="cartLoading">正在加载购物车...</div>
       <div v-else-if="!snapshot?.items?.length" class="muted">购物车为空。</div>
@@ -79,7 +77,6 @@ onMounted(loadCartIfNeeded)
     <div class="card stack">
       <div class="section-title">
         <h3>收货信息</h3>
-        <span class="hint">地址内容将原样提交存储</span>
       </div>
       <textarea
         v-model="address"
@@ -91,7 +88,6 @@ onMounted(loadCartIfNeeded)
     <div class="card stack">
       <div class="section-title">
         <h3>提交</h3>
-        <span class="hint">响应：订单号、总积分</span>
       </div>
       <div v-if="error" class="error">{{ error }}</div>
       <div v-if="result" class="success">

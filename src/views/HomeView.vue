@@ -9,16 +9,15 @@ const quickLinks = [
   },
   { title: '奖池', desc: '查看精选奖池与排行。', to: '/pools' },
   { title: '商城', desc: '用积分兑换奖励并查看库存。', to: '/shop' },
-  { title: '购物车', desc: '临时购物篮与 缓存/会话同步。', to: '/cart' },
+  { title: '购物车', desc: '临时购物篮与缓存/会话同步。', to: '/cart' },
 ]
 
 const statusCards = [
-  { label: '积分', value: '余额与流水', hint: '查看来源与收支变动。' },
-  { label: '消息', value: '未读提醒', hint: '系统公告与审核结果。' },
+  { label: '积分', value: '余额与流水' },
+  { label: '消息', value: '未读提醒' },
   {
     label: '结算',
     value: '三步校验',
-    hint: '提交前确认清单、地址与卡号后四位。',
   },
 ]
 </script>
@@ -41,7 +40,7 @@ const statusCards = [
         <div class="panel__title">快速检查</div>
         <ul>
           <li>任务提交会审核并发放积分。</li>
-          <li>购物篮保存在 缓存/会话中，退出登录后清空。</li>
+          <li>购物篮保存在缓存/会话中，退出登录后清空。</li>
           <li>下单前会重新校验库存与余额。</li>
         </ul>
       </div>
@@ -49,7 +48,6 @@ const statusCards = [
         <div v-for="item in statusCards" :key="item.label" class="mini-card">
           <div class="mini-label">{{ item.label }}</div>
           <div class="mini-value">{{ item.value }}</div>
-          <div class="mini-hint">{{ item.hint }}</div>
         </div>
       </div>
     </div>
@@ -58,7 +56,6 @@ const statusCards = [
   <section class="stack" style="margin-top: 18px">
     <div class="section-title">
       <h2>快速入口</h2>
-      <span class="hint">覆盖 7 个必需页面与后台入口</span>
     </div>
     <div class="grid grid-3">
       <RouterLink
@@ -139,10 +136,6 @@ const statusCards = [
 .mini-value {
   font-size: 16px;
   font-weight: 700;
-}
-
-.mini-hint {
-  color: var(--color-text-muted);
 }
 
 .quick-card {

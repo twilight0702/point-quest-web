@@ -145,7 +145,6 @@ onMounted(loadData)
       <div class="card stack">
         <div class="section-title">
           <h3>任务详情</h3>
-          <span class="hint">来自 /api/tasks/{taskNo}</span>
         </div>
         <div v-if="loadingTask" class="muted">任务加载中...</div>
         <div v-else-if="taskError" class="error">{{ taskError }}</div>

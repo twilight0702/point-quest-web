@@ -78,7 +78,6 @@ onMounted(loadRewards)
   <section class="stack">
     <div class="section-title">
       <h2>商城 / 搜索</h2>
-      <span class="hint">基于 /api/rewards 与 /api/rewards/search（参数：页码、每页数量、关键词、分类编号、是否有库存）。</span>
     </div>
     <div class="card search">
       <div class="search__controls">

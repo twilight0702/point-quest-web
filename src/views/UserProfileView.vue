@@ -241,7 +241,6 @@ onMounted(() => {
     <div class="card stack">
       <div class="section-title">
         <h3>积分与流水</h3>
-        <span class="hint">/api/me/points · /api/me/point-ledger</span>
       </div>
       <div v-if="pointsError" class="error">{{ pointsError }}</div>
       <div v-if="ledgerLoading" class="muted">流水加载中...</div>
@@ -281,7 +280,6 @@ onMounted(() => {
     <div class="card stack">
       <div class="section-title">
         <h3>抽卡记录</h3>
-        <span class="hint">/api/me/pool-draws</span>
       </div>
       <div v-if="drawLoading" class="muted">抽卡记录加载中...</div>
       <div v-else-if="drawError" class="error">{{ drawError }}</div>
@@ -314,7 +312,6 @@ onMounted(() => {
     <div class="card stack">
       <div class="section-title">
         <h3>我的订单</h3>
-        <span class="hint">/api/orders · /api/orders/{orderNo}</span>
       </div>
       <div v-if="ordersLoading" class="muted">订单加载中...</div>
       <div v-else-if="ordersError" class="error">{{ ordersError }}</div>
@@ -353,7 +350,6 @@ onMounted(() => {
         <div class="section-title small">
           <div>
             <h4>订单详情</h4>
-            <span class="hint">{{ formatStatus(activeOrder.status) }} · {{ formatDate(activeOrder.createdAt) }}</span>
           </div>
           <div class="muted">合计 {{ activeOrder.totalPoints }} 积分</div>
         </div>
@@ -371,7 +367,6 @@ onMounted(() => {
     <div class="card stack">
       <div class="section-title">
         <h3>快捷入口</h3>
-        <span class="hint">跳转至我的提交、任务或积分</span>
       </div>
       <div class="quick-links">
         <router-link class="btn btn-ghost" :to="{ name: 'profile-submissions' }">

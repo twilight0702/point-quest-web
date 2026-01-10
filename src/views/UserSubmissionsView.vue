@@ -87,7 +87,6 @@ onMounted(loadData)
   <section class="stack">
     <div class="section-title">
       <h2>我的提交</h2>
-      <span class="hint">个人中心 - 分页提交记录</span>
     </div>
 
     <div class="card toolbar">

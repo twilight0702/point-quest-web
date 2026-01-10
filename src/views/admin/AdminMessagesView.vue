@@ -2,7 +2,6 @@
   <section class="stack">
     <div class="section-title">
       <h2>后台消息</h2>
-      <span class="hint">支持广播或指定用户。</span>
     </div>
     <div class="card stack">
       <label class="field">

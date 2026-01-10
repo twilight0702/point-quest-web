@@ -2,7 +2,6 @@
   <section class="card stack" style="max-width: 520px; margin: 0 auto">
     <div class="section-title">
       <h2>管理员登录</h2>
-      <span class="hint">访问 /admin/** 接口需管理员角色。</span>
     </div>
     <label class="field">
       <span>用户名</span>

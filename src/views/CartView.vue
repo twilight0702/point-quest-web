@@ -62,7 +62,6 @@ async function clearCart() {
   <section class="stack">
     <div class="section-title">
       <h2>购物车</h2>
-      <span class="hint">/api/cart 快照包含条目、总积分、总数量。</span>
     </div>
     <div class="card">
       <div v-if="error" class="error">{{ error }}</div>
