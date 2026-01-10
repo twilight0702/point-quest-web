@@ -3,22 +3,22 @@ import { RouterLink } from 'vue-router'
 
 const quickLinks = [
   {
-    title: 'Do tasks',
-    desc: 'Browse active missions, submit proofs, and earn points.',
+    title: '做任务',
+    desc: '浏览进行中的任务，提交证明并赚取积分。',
     to: '/tasks',
   },
-  { title: 'Pools', desc: 'See curated reward pools and rankings.', to: '/pools' },
-  { title: 'Shop', desc: 'Redeem rewards with your points and check stock.', to: '/shop' },
-  { title: 'Cart', desc: 'Keep a temporary basket synced to Redis/session.', to: '/cart' },
+  { title: '奖池', desc: '查看精选奖池与排行。', to: '/pools' },
+  { title: '商城', desc: '用积分兑换奖励并查看库存。', to: '/shop' },
+  { title: '购物车', desc: '临时购物篮与 缓存/会话同步。', to: '/cart' },
 ]
 
 const statusCards = [
-  { label: 'Points', value: 'Balance & ledger', hint: 'Track inflow/outflow with sources.' },
-  { label: 'Messages', value: 'Unread alerts', hint: 'System announcements and audit results.' },
+  { label: '积分', value: '余额与流水', hint: '查看来源与收支变动。' },
+  { label: '消息', value: '未读提醒', hint: '系统公告与审核结果。' },
   {
-    label: 'Checkout',
-    value: '3-step guardrail',
-    hint: 'Preview, address, card last4 before submit.',
+    label: '结算',
+    value: '三步校验',
+    hint: '提交前确认清单、地址与卡号后四位。',
   },
 ]
 </script>
@@ -26,24 +26,23 @@ const statusCards = [
 <template>
   <section class="hero card">
     <div>
-      <p class="pill">PointQuest Rewards</p>
-      <h1>Do tasks, earn points, and redeem rewards.</h1>
+      <p class="pill">积分探险奖励</p>
+      <h1>做任务、赚积分、兑奖励。</h1>
       <p class="muted">
-        A streamlined flow for missions, points, and the shop. Login keeps your cart and messages in
-        sync, while checkout defends against low stock or balance issues.
+        任务、积分与商城的顺畅流程。登录后购物车与消息会同步，结算前会校验库存与余额。
       </p>
       <div class="hero__actions">
-        <RouterLink class="btn btn-primary" to="/tasks">Start a task</RouterLink>
-        <RouterLink class="btn btn-ghost" to="/shop">Redeem rewards</RouterLink>
+        <RouterLink class="btn btn-primary" to="/tasks">开始任务</RouterLink>
+        <RouterLink class="btn btn-ghost" to="/shop">兑换奖励</RouterLink>
       </div>
     </div>
     <div class="hero__panel">
       <div class="panel__card">
-        <div class="panel__title">Quick checks</div>
+        <div class="panel__title">快速检查</div>
         <ul>
-          <li>Task submissions are reviewed and grant points.</li>
-          <li>Basket lives in Redis/session and clears on logout.</li>
-          <li>Checkout revalidates stock and balance before creating orders.</li>
+          <li>任务提交会审核并发放积分。</li>
+          <li>购物篮保存在 缓存/会话中，退出登录后清空。</li>
+          <li>下单前会重新校验库存与余额。</li>
         </ul>
       </div>
       <div class="panel__grid">
@@ -58,8 +57,8 @@ const statusCards = [
 
   <section class="stack" style="margin-top: 18px">
     <div class="section-title">
-      <h2>Navigate fast</h2>
-      <span class="hint">Covers the 7 required pages plus admin entry</span>
+      <h2>快速入口</h2>
+      <span class="hint">覆盖 7 个必需页面与后台入口</span>
     </div>
     <div class="grid grid-3">
       <RouterLink

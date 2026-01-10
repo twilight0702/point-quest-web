@@ -1,18 +1,18 @@
 <template>
   <section class="stack">
     <div class="section-title">
-      <h2>Admin · Orders</h2>
-      <span class="hint">List orders with status and detail.</span>
+      <h2>后台订单</h2>
+      <span class="hint">查看订单列表、状态与详情。</span>
     </div>
     <div class="card">
       <div class="order-row head">
-        <span>Order No</span>
-        <span>Status</span>
-        <span>Points</span>
+        <span>订单号</span>
+        <span>状态</span>
+        <span>积分</span>
       </div>
       <div class="order-row" v-for="i in 3" :key="i">
         <span>ORD-2025-00{{ i }}</span>
-        <span class="pill">Shipped</span>
+        <span class="pill">已发货</span>
         <span>520</span>
       </div>
     </div>

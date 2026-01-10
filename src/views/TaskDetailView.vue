@@ -9,10 +9,17 @@ const task = ref<Task | null>(null)
 const loading = ref(false)
 const errorMessage = ref('')
 
+const statusLabelMap: Record<string, string> = {
+  ONGOING: '进行中',
+  COMPLETED: '已完成',
+  CLOSED: '已关闭',
+}
+
 function formatStatus(status: TaskStatus) {
-  if (!status) return 'Unknown'
-  if (typeof status === 'string') return status
-  return (status.label || status.name || status.code || 'Unknown').toString()
+  if (!status) return '未知'
+  const raw = typeof status === 'string' ? status : (status.label || status.name || status.code || '').toString()
+  const key = raw.toUpperCase()
+  return statusLabelMap[key] || raw || '未知'
 }
 
 function formatDate(value?: string) {
@@ -27,7 +34,7 @@ async function loadTask() {
   try {
     task.value = await fetchTaskDetail(taskNo.value)
   } catch (error) {
-    errorMessage.value = (error as ApiError)?.message || 'Unable to load task'
+    errorMessage.value = (error as ApiError)?.message || '无法加载任务'
   } finally {
     loading.value = false
   }
@@ -42,40 +49,40 @@ onMounted(() => {
   <section class="card stack">
     <div class="section-title">
       <div>
-        <p class="pill">Task {{ task?.taskNo || taskNo }}</p>
-        <h2>{{ task?.title || 'Task detail & requirements' }}</h2>
+        <p class="pill">任务 {{ task?.taskNo || taskNo }}</p>
+        <h2>{{ task?.title || '任务详情与要求' }}</h2>
       </div>
       <RouterLink v-if="taskNo" class="btn btn-primary" :to="`/submission/new?taskNo=${taskNo}`">
-        Submit proof
+        提交证明
       </RouterLink>
     </div>
 
-    <div v-if="loading" class="muted">Loading task...</div>
+    <div v-if="loading" class="muted">任务加载中...</div>
     <div v-else-if="errorMessage" class="error">{{ errorMessage }}</div>
     <div v-else-if="task" class="stack">
       <div class="grid grid-3 metadata">
         <div class="info">
-          <div class="label">Reward</div>
-          <div class="value">+{{ task.pointReward }} points</div>
+          <div class="label">奖励</div>
+          <div class="value">+{{ task.pointReward }} 积分</div>
         </div>
         <div class="info">
-          <div class="label">Deadline</div>
-          <div class="value">{{ formatDate(task.deadline) || 'N/A' }}</div>
+          <div class="label">截止时间</div>
+          <div class="value">{{ formatDate(task.deadline) || '无' }}</div>
         </div>
         <div class="info">
-          <div class="label">Status</div>
+          <div class="label">状态</div>
           <div class="value">{{ formatStatus(task.status) }}</div>
         </div>
       </div>
       <div class="stack">
-        <h3>Description</h3>
+        <h3>描述</h3>
         <p class="muted" v-if="task.description">
           {{ task.description }}
         </p>
-        <p v-else class="muted">No description yet</p>
+        <p v-else class="muted">暂无描述</p>
       </div>
     </div>
-    <div v-else class="muted">Task not found</div>
+    <div v-else class="muted">未找到任务</div>
   </section>
 </template>
 

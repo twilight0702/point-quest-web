@@ -20,7 +20,7 @@ async function loadPool() {
   try {
     pool.value = await fetchPoolDetail(poolNo.value)
   } catch (err) {
-    error.value = (err as { message?: string })?.message || 'Failed to load pool.'
+    error.value = (err as { message?: string })?.message || '加载奖池失败'
     pool.value = null
   } finally {
     loading.value = false
@@ -51,27 +51,27 @@ watch(poolNo, loadPool)
 <template>
   <section class="stack">
     <div class="section-title">
-      <h2>{{ pool?.title || `Pool ${poolNo}` }}</h2>
-      <span class="hint">Pool number: {{ poolNo }}</span>
+      <h2>{{ pool?.title || `奖池 ${poolNo}` }}</h2>
+      <span class="hint">奖池编号：{{ poolNo }}</span>
     </div>
-    <div v-if="loading" class="card">Loading pool...</div>
+    <div v-if="loading" class="card">奖池加载中...</div>
     <div v-else>
       <div v-if="error" class="card error">{{ error }}</div>
       <div v-if="pool" class="card stack">
         <div class="pool-meta">
-          <span>Status: {{ pool.status }}</span>
-          <span>Type: {{ pool.type }}</span>
-          <span>Cost: {{ pool.pointCost }} pts</span>
-          <span>Start: {{ pool.startAt || '-' }}</span>
-          <span>End: {{ pool.endAt || '-' }}</span>
-        </div>
-        <p class="muted">{{ pool.description || 'No description.' }}</p>
+            <span>状态：{{ pool.status }}</span>
+            <span>类型：{{ pool.type }}</span>
+            <span>消耗：{{ pool.pointCost }} 积分</span>
+            <span>开始：{{ pool.startAt || '-' }}</span>
+            <span>结束：{{ pool.endAt || '-' }}</span>
+          </div>
+        <p class="muted">{{ pool.description || '暂无描述' }}</p>
 
         <div class="draw-box card">
           <div class="draw-row">
             <div>
               <strong>抽卡</strong>
-              <div class="muted">POST /api/pools/{{ poolNo }}/draw</div>
+              <div class="muted">接口：/api/pools/{{ poolNo }}/draw</div>
             </div>
             <button class="btn btn-primary" type="button" :disabled="drawing" @click="draw">
               {{ drawing ? '抽卡中...' : '抽一次' }}
@@ -79,10 +79,10 @@ watch(poolNo, loadPool)
           </div>
           <div v-if="drawError" class="error">{{ drawError }}</div>
           <div v-if="drawResult" class="draw-result">
-            <div>Pool: {{ drawResult.poolNo }}</div>
-            <div>Reward: {{ drawResult.rewardName }} (#{{ drawResult.rewardNo }})</div>
-            <div>Point Cost: {{ drawResult.pointCost }}</div>
-            <div>Remaining Points: {{ drawResult.remainingPoints }}</div>
+            <div>奖池：{{ drawResult.poolNo }}</div>
+            <div>奖励：{{ drawResult.rewardName }}（#{{ drawResult.rewardNo }}）</div>
+            <div>消耗积分：{{ drawResult.pointCost }}</div>
+            <div>剩余积分：{{ drawResult.remainingPoints }}</div>
           </div>
         </div>
 
@@ -91,17 +91,17 @@ watch(poolNo, loadPool)
             <div class="muted">#{{ item.rewardNo }}</div>
             <div class="reward__title">{{ item.rewardName }}</div>
             <div class="muted">
-              Points: {{ item.pointCost }} | Status: {{ item.rewardStatus }}
+              积分：{{ item.pointCost }} | 状态：{{ item.rewardStatus }}
             </div>
             <div class="reward__actions">
               <router-link class="btn btn-ghost" :to="`/reward/${item.rewardNo}`">
-                Detail
+                详情
               </router-link>
             </div>
           </div>
         </div>
       </div>
-      <div v-else class="card">Pool not found.</div>
+      <div v-else class="card">未找到奖池</div>
     </div>
   </section>
 </template>

@@ -1,23 +1,23 @@
 <template>
   <section class="stack">
     <div class="section-title">
-      <h2>Admin · Messages</h2>
-      <span class="hint">Broadcast or targeted messages.</span>
+      <h2>后台消息</h2>
+      <span class="hint">支持广播或指定用户。</span>
     </div>
     <div class="card stack">
       <label class="field">
-        <span>Title</span>
-        <input placeholder="System notice" />
+        <span>标题</span>
+        <input placeholder="系统通知" />
       </label>
       <label class="field">
-        <span>Content</span>
-        <textarea rows="4" placeholder="Message body"></textarea>
+        <span>内容</span>
+        <textarea rows="4" placeholder="消息内容"></textarea>
       </label>
       <label class="field">
-        <span>Receiver</span>
-        <input placeholder="all or username" />
+        <span>接收人</span>
+        <input placeholder="all 或用户名" />
       </label>
-      <button class="btn btn-primary" type="button">Send</button>
+      <button class="btn btn-primary" type="button">发送</button>
     </div>
   </section>
 </template>

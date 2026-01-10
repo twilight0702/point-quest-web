@@ -36,14 +36,14 @@ async function handleSubmit() {
 <template>
   <section class="card auth">
     <div>
-      <p class="pill">Account</p>
-      <h1>Forgot password</h1>
+      <p class="pill">账号</p>
+      <h1>忘记密码</h1>
       <p class="muted">输入注册邮箱，我们会发送一次性重置链接。</p>
     </div>
 
     <form class="auth__form" @submit.prevent="handleSubmit">
       <label>
-        <span>Email</span>
+        <span>邮箱</span>
         <input
           v-model="form.email"
           type="email"
@@ -58,7 +58,7 @@ async function handleSubmit() {
         <p v-if="toast" class="toast">{{ toast }}</p>
       </transition>
       <button class="btn btn-primary" type="submit" :disabled="submitting">
-        {{ submitting ? 'Sending...' : 'Send reset link' }}
+        {{ submitting ? '发送中...' : '发送重置链接' }}
       </button>
       <p class="muted">
         想起密码了？

@@ -6,14 +6,22 @@ const submissions = ref<TaskSubmissionSummary[]>([])
 const loading = ref(false)
 const errorMessage = ref('')
 
+const statusLabelMap: Record<string, string> = {
+  PENDING: '待审核',
+  APPROVED: '已通过',
+  REJECTED: '已拒绝',
+}
+
 function formatStatus(status: TaskStatus) {
-  if (!status) return 'Unknown'
-  if (typeof status === 'string') return status
-  return (status.label || status.name || status.code || 'Unknown').toString()
+  if (!status) return '未知'
+  const raw = typeof status === 'string' ? status : (status.label || status.name || status.code || '').toString()
+  const key = raw.toUpperCase()
+  return statusLabelMap[key] || raw || '未知'
 }
 
 function statusClass(status: TaskStatus) {
-  const safe = formatStatus(status).toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  const raw = typeof status === 'string' ? status : (status.label || status.name || status.code || '').toString()
+  const safe = raw.toLowerCase().replace(/[^a-z0-9]+/g, '-')
   return `status-${safe || 'unknown'}`
 }
 
@@ -30,7 +38,7 @@ function formatTask(item: TaskSubmissionSummary) {
 }
 
 function formatCreated(item: TaskSubmissionSummary) {
-  return item.createAt || 'N/A'
+  return item.createAt || '无'
 }
 
 async function loadSubmissions() {
@@ -40,7 +48,7 @@ async function loadSubmissions() {
     const res = await fetchMySubmissions({ page: 1, size: 10 })
     submissions.value = res.records || []
   } catch (error) {
-    errorMessage.value = (error as ApiError)?.message || 'Unable to load submissions'
+    errorMessage.value = (error as ApiError)?.message || '无法加载提交记录'
   } finally {
     loading.value = false
   }
@@ -52,58 +60,58 @@ onMounted(loadSubmissions)
 <template>
   <section class="stack">
     <div class="section-title">
-      <h2>Points Center</h2>
-      <span class="hint">Balance and ledger with source/inflow/outflow.</span>
+      <h2>积分中心</h2>
+      <span class="hint">查看余额与流水来源及收支。</span>
     </div>
     <div class="grid grid-3">
       <div class="card stat">
-        <div class="label">Balance</div>
-        <div class="value">2,400 pts</div>
-        <p class="muted">PointAccount >= 0</p>
+        <div class="label">余额</div>
+        <div class="value">2,400 积分</div>
+        <p class="muted">积分账户 >= 0</p>
       </div>
       <div class="card stat">
-        <div class="label">Last change</div>
-        <div class="value">+120 pts</div>
-        <p class="muted">From submission #1020</p>
+        <div class="label">最近变动</div>
+        <div class="value">+120 积分</div>
+        <p class="muted">来自提交 #1020</p>
       </div>
       <div class="card stat">
-        <div class="label">Pending reviews</div>
+        <div class="label">待审核</div>
         <div class="value">2</div>
-        <p class="muted">Submissions awaiting approval</p>
+        <p class="muted">提交待审核</p>
       </div>
     </div>
     <div class="card">
       <div class="section-title">
-        <h3>Ledger</h3>
-        <span class="hint">Time ordered, delta +/- with source labels.</span>
+        <h3>积分流水</h3>
+        <span class="hint">按时间排序，显示变动值与来源。</span>
       </div>
       <div class="ledger">
         <div class="row" v-for="i in 4" :key="i">
           <div class="delta positive">+180</div>
           <div>
             <div class="muted">2025-01-02 18:00</div>
-            <div>Task submission approved</div>
+            <div>任务提交已通过</div>
           </div>
-          <div class="muted">Balance 2,400</div>
+          <div class="muted">余额 2,400</div>
         </div>
       </div>
     </div>
 
     <div class="card">
       <div class="section-title">
-        <h3>My submissions</h3>
-        <span class="hint">GET /api/me/submissions</span>
+        <h3>我的提交</h3>
+        <span class="hint">接口：/api/me/submissions</span>
       </div>
-      <div v-if="loading" class="muted">Loading submissions...</div>
+      <div v-if="loading" class="muted">提交加载中...</div>
       <div v-else-if="errorMessage" class="error">{{ errorMessage }}</div>
-      <div v-else-if="!submissions.length" class="muted">No submissions yet</div>
+      <div v-else-if="!submissions.length" class="muted">暂无提交</div>
       <div v-else class="ledger submissions">
         <div class="row" v-for="item in submissions" :key="submissionKey(item)">
           <div :class="['delta', statusClass(item.status)]">{{ formatStatus(item.status) }}</div>
           <div>
             <div class="muted">{{ formatCreated(item) }}</div>
-            <div>Submission {{ formatSubmissionNo(item) }} · {{ formatTask(item) }}</div>
-            <div class="muted ellipsis">+{{ item.pointReward }} pts</div>
+            <div>提交 {{ formatSubmissionNo(item) }} · {{ formatTask(item) }}</div>
+            <div class="muted ellipsis">+{{ item.pointReward }} 积分</div>
           </div>
           <div class="muted">{{ item.taskNo }}</div>
         </div>

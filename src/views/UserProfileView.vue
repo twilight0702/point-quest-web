@@ -67,7 +67,7 @@ function goToSubmissions() {
 }
 
 function formatDate(value?: string) {
-  if (!value) return 'N/A'
+  if (!value) return '无'
   return value.replace('T', ' ').split('.')[0]
 }
 
@@ -81,13 +81,24 @@ function ledgerDeltaClass(delta?: number) {
   return delta >= 0 ? 'delta positive' : 'delta negative'
 }
 
+const statusLabelMap: Record<string, string> = {
+  PENDING: '待处理',
+  PAID: '已支付',
+  SHIPPED: '已发货',
+  COMPLETED: '已完成',
+  CANCELLED: '已取消',
+}
+
 function formatStatus(status?: string) {
-  if (!status) return 'Unknown'
-  return status.toString()
+  if (!status) return '未知'
+  const raw = status.toString()
+  const key = raw.toUpperCase()
+  return statusLabelMap[key] || raw
 }
 
 function statusClass(status?: string) {
-  const safe = formatStatus(status).toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  const raw = status ? status.toString() : 'unknown'
+  const safe = raw.toLowerCase().replace(/[^a-z0-9]+/g, '-')
   return `status-${safe || 'unknown'}`
 }
 
@@ -97,7 +108,7 @@ async function loadPoints() {
   try {
     points.value = await fetchMyPoints()
   } catch (error) {
-    pointsError.value = (error as ApiError)?.message || 'Unable to load balance'
+    pointsError.value = (error as ApiError)?.message || '无法加载积分余额'
   } finally {
     pointsLoading.value = false
   }
@@ -111,7 +122,7 @@ async function loadLedger() {
     ledgerRecords.value = res.records || []
     ledgerTotal.value = res.total ?? ledgerRecords.value.length
   } catch (error) {
-    ledgerError.value = (error as ApiError)?.message || 'Unable to load ledger'
+    ledgerError.value = (error as ApiError)?.message || '无法加载积分流水'
   } finally {
     ledgerLoading.value = false
   }
@@ -125,7 +136,7 @@ async function loadDraws() {
     drawRecords.value = res.records || []
     drawTotal.value = res.total ?? drawRecords.value.length
   } catch (error) {
-    drawError.value = (error as ApiError)?.message || 'Unable to load draw history'
+    drawError.value = (error as ApiError)?.message || '无法加载抽卡记录'
   } finally {
     drawLoading.value = false
   }
@@ -139,7 +150,7 @@ async function loadOrders() {
     orders.value = res.records || []
     orderTotal.value = res.total ?? orders.value.length
   } catch (error) {
-    ordersError.value = (error as ApiError)?.message || 'Unable to load orders'
+    ordersError.value = (error as ApiError)?.message || '无法加载订单'
   } finally {
     ordersLoading.value = false
   }
@@ -175,7 +186,7 @@ async function viewOrder(order: OrderSummary) {
   try {
     activeOrder.value = await fetchOrderDetail(orderNo)
   } catch (error) {
-    orderDetailError.value = (error as ApiError)?.message || 'Failed to load order detail'
+    orderDetailError.value = (error as ApiError)?.message || '无法加载订单详情'
   } finally {
     orderDetailLoading.value = false
   }
@@ -193,49 +204,49 @@ onMounted(() => {
   <section class="stack profile">
     <div class="section-title">
       <div>
-        <p class="pill">Profile</p>
-        <h2>{{ user?.username || user?.email || 'My profile' }}</h2>
-        <div class="muted">Points, pool draws, and orders powered by the personal APIs.</div>
+        <p class="pill">个人中心</p>
+        <h2>{{ user?.username || user?.email || '我的主页' }}</h2>
+        <div class="muted">积分、抽卡与订单来自个人接口。</div>
       </div>
-      <button class="btn btn-primary" type="button" @click="goToSubmissions">View submissions</button>
+      <button class="btn btn-primary" type="button" @click="goToSubmissions">查看我的提交</button>
     </div>
 
     <div class="grid grid-3 stats">
       <div class="card stat">
-        <div class="label">Points balance</div>
+        <div class="label">积分余额</div>
         <div class="value">
-          <span v-if="pointsLoading">Loading...</span>
-          <span v-else>{{ points?.balance ?? '--' }} pts</span>
+          <span v-if="pointsLoading">加载中...</span>
+          <span v-else>{{ points?.balance ?? '--' }} 积分</span>
         </div>
         <p class="muted">
-          {{ points?.updatedAt ? `Updated ${formatDate(points.updatedAt)}` : pointsError || 'No updates yet' }}
+          {{ points?.updatedAt ? `更新于 ${formatDate(points.updatedAt)}` : pointsError || '暂无更新' }}
         </p>
       </div>
       <div class="card stat">
-        <div class="label">Latest ledger</div>
+        <div class="label">最新流水</div>
         <div class="value">{{ formatDelta(latestLedger?.delta) }}</div>
         <p class="muted">
-          {{ latestLedger?.remark || latestLedger?.refType || 'No ledger entries yet' }}
+          {{ latestLedger?.remark || latestLedger?.refType || '暂无流水记录' }}
         </p>
       </div>
       <div class="card stat">
-        <div class="label">Draws & orders</div>
-        <div class="value">{{ drawTotal }} draws / {{ orderTotal }} orders</div>
+        <div class="label">抽卡与订单</div>
+        <div class="value">{{ drawTotal }} 次抽卡 / {{ orderTotal }} 笔订单</div>
         <p class="muted">
-          {{ latestDraw?.rewardName ? `Last draw: ${latestDraw.rewardName}` : 'No draw history yet' }}
+          {{ latestDraw?.rewardName ? `最近一次：${latestDraw.rewardName}` : '暂无抽卡记录' }}
         </p>
       </div>
     </div>
 
     <div class="card stack">
       <div class="section-title">
-        <h3>Points & ledger</h3>
+        <h3>积分与流水</h3>
         <span class="hint">/api/me/points · /api/me/point-ledger</span>
       </div>
       <div v-if="pointsError" class="error">{{ pointsError }}</div>
-      <div v-if="ledgerLoading" class="muted">Loading ledger...</div>
+      <div v-if="ledgerLoading" class="muted">流水加载中...</div>
       <div v-else-if="ledgerError" class="error">{{ ledgerError }}</div>
-      <div v-else-if="!ledgerRecords.length" class="muted">No ledger entries</div>
+      <div v-else-if="!ledgerRecords.length" class="muted">暂无流水记录</div>
       <div v-else class="ledger">
         <div
           v-for="(entry, index) in ledgerRecords"
@@ -245,36 +256,36 @@ onMounted(() => {
           <div :class="ledgerDeltaClass(entry.delta)">{{ formatDelta(entry.delta) }}</div>
           <div>
             <div class="muted">{{ formatDate(entry.createdAt) }}</div>
-            <div>{{ entry.remark || entry.refType || 'Point change' }}</div>
+            <div>{{ entry.remark || entry.refType || '积分变动' }}</div>
           </div>
-          <div class="muted">Ref {{ entry.refId || '-' }}</div>
+          <div class="muted">关联 {{ entry.refId || '-' }}</div>
         </div>
       </div>
       <div class="pagination" v-if="ledgerRecords.length && ledgerTotal > ledgerSize">
         <button class="btn btn-ghost" type="button" :disabled="ledgerPage === 1" @click="changeLedgerPage(-1)">
-          Prev
+          上一页
         </button>
-        <span class="muted">Page {{ ledgerPage }} / {{ ledgerTotalPages }}</span>
+        <span class="muted">第 {{ ledgerPage }} / {{ ledgerTotalPages }} 页</span>
         <button
           class="btn btn-ghost"
           type="button"
           :disabled="ledgerPage === ledgerTotalPages"
           @click="changeLedgerPage(1)"
         >
-          Next
+          下一页
         </button>
-        <span class="muted">Total {{ ledgerTotal }}</span>
+        <span class="muted">共 {{ ledgerTotal }} 条</span>
       </div>
     </div>
 
     <div class="card stack">
       <div class="section-title">
-        <h3>Pool draw history</h3>
+        <h3>抽卡记录</h3>
         <span class="hint">/api/me/pool-draws</span>
       </div>
-      <div v-if="drawLoading" class="muted">Loading pool draws...</div>
+      <div v-if="drawLoading" class="muted">抽卡记录加载中...</div>
       <div v-else-if="drawError" class="error">{{ drawError }}</div>
-      <div v-else-if="!drawRecords.length" class="muted">No draw history</div>
+      <div v-else-if="!drawRecords.length" class="muted">暂无抽卡记录</div>
       <div v-else class="list">
         <div
           v-for="(record, index) in drawRecords"
@@ -283,77 +294,77 @@ onMounted(() => {
         >
           <div>
             <div class="muted">{{ formatDate(record.createdAt) }}</div>
-            <div class="title">{{ record.rewardName || 'Reward' }}</div>
-            <div class="muted">Pool {{ record.poolNo }}</div>
+            <div class="title">{{ record.rewardName || '奖励' }}</div>
+            <div class="muted">奖池 {{ record.poolNo }}</div>
           </div>
-          <div class="muted">-{{ record.pointCost }} pts</div>
+          <div class="muted">-{{ record.pointCost }} 积分</div>
         </div>
       </div>
       <div class="pagination" v-if="drawRecords.length && drawTotal > drawSize">
         <button class="btn btn-ghost" type="button" :disabled="drawPage === 1" @click="changeDrawPage(-1)">
-          Prev
+          上一页
         </button>
-        <span class="muted">Page {{ drawPage }} / {{ drawTotalPages }}</span>
+        <span class="muted">第 {{ drawPage }} / {{ drawTotalPages }} 页</span>
         <button class="btn btn-ghost" type="button" :disabled="drawPage === drawTotalPages" @click="changeDrawPage(1)">
-          Next
+          下一页
         </button>
-        <span class="muted">Total {{ drawTotal }}</span>
+        <span class="muted">共 {{ drawTotal }} 条</span>
       </div>
     </div>
 
     <div class="card stack">
       <div class="section-title">
-        <h3>My orders</h3>
+        <h3>我的订单</h3>
         <span class="hint">/api/orders · /api/orders/{orderNo}</span>
       </div>
-      <div v-if="ordersLoading" class="muted">Loading orders...</div>
+      <div v-if="ordersLoading" class="muted">订单加载中...</div>
       <div v-else-if="ordersError" class="error">{{ ordersError }}</div>
-      <div v-else-if="!orders.length" class="muted">No orders yet</div>
+      <div v-else-if="!orders.length" class="muted">暂无订单</div>
       <div v-else class="order-list">
         <div class="order-row" v-for="order in orders" :key="order.orderNo">
           <div>
             <div class="muted">#{{ order.orderNo }}</div>
-            <div class="title">{{ order.itemCount }} item(s) · {{ order.totalPoints }} pts</div>
+            <div class="title">{{ order.itemCount }} 件商品 · {{ order.totalPoints }} 积分</div>
             <div class="muted">{{ formatDate(order.createdAt) }}</div>
           </div>
           <div class="order-actions">
             <span class="pill" :class="statusClass(order.status)">{{ formatStatus(order.status) }}</span>
-            <button class="btn btn-ghost" type="button" @click="viewOrder(order)">View detail</button>
+            <button class="btn btn-ghost" type="button" @click="viewOrder(order)">查看详情</button>
           </div>
         </div>
       </div>
       <div class="pagination" v-if="orders.length && orderTotal > orderSize">
         <button class="btn btn-ghost" type="button" :disabled="orderPage === 1" @click="changeOrdersPage(-1)">
-          Prev
+          上一页
         </button>
-        <span class="muted">Page {{ orderPage }} / {{ ordersTotalPages }}</span>
+        <span class="muted">第 {{ orderPage }} / {{ ordersTotalPages }} 页</span>
         <button
           class="btn btn-ghost"
           type="button"
           :disabled="orderPage === ordersTotalPages"
           @click="changeOrdersPage(1)"
         >
-          Next
+          下一页
         </button>
-        <span class="muted">Total {{ orderTotal }}</span>
+        <span class="muted">共 {{ orderTotal }} 条</span>
       </div>
 
-      <div v-if="orderDetailLoading" class="muted card order-detail">Loading order detail...</div>
+      <div v-if="orderDetailLoading" class="muted card order-detail">订单详情加载中...</div>
       <div v-else-if="orderDetailError" class="error">{{ orderDetailError }}</div>
       <div v-else-if="activeOrder" class="card order-detail">
         <div class="section-title small">
           <div>
-            <h4>Order {{ activeOrder.orderNo }}</h4>
+            <h4>订单 {{ activeOrder.orderNo }}</h4>
             <span class="hint">{{ formatStatus(activeOrder.status) }} · {{ formatDate(activeOrder.createdAt) }}</span>
           </div>
-          <div class="muted">Total {{ activeOrder.totalPoints }} pts</div>
+          <div class="muted">合计 {{ activeOrder.totalPoints }} 积分</div>
         </div>
-        <div class="muted">Address: {{ activeOrder.address || 'N/A' }}</div>
+        <div class="muted">地址：{{ activeOrder.address || '无' }}</div>
         <div class="items">
           <div class="item" v-for="item in activeOrder.items" :key="`${item.rewardId}-${item.rewardName}`">
-            <div class="title">{{ item.rewardName || 'Reward' }}</div>
+            <div class="title">{{ item.rewardName || '奖励' }}</div>
             <div class="muted">x{{ item.quantity }}</div>
-            <div class="muted">{{ item.pointCost }} pts</div>
+            <div class="muted">{{ item.pointCost }} 积分</div>
           </div>
         </div>
       </div>
@@ -361,15 +372,15 @@ onMounted(() => {
 
     <div class="card stack">
       <div class="section-title">
-        <h3>Quick links</h3>
-        <span class="hint">Jump to my submissions, tasks, or points</span>
+        <h3>快捷入口</h3>
+        <span class="hint">跳转至我的提交、任务或积分</span>
       </div>
       <div class="quick-links">
         <router-link class="btn btn-ghost" :to="{ name: 'profile-submissions' }">
-          My submissions
+          我的提交
         </router-link>
-        <router-link class="btn btn-ghost" to="/tasks">Tasks</router-link>
-        <router-link class="btn btn-ghost" to="/points">Points</router-link>
+        <router-link class="btn btn-ghost" to="/tasks">任务</router-link>
+        <router-link class="btn btn-ghost" to="/points">积分</router-link>
       </div>
     </div>
   </section>

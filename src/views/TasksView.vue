@@ -8,10 +8,10 @@ interface DisplayTask extends Task {
 }
 
 const filters = [
-  { label: 'All', value: 'all' },
-  { label: 'Ongoing', value: 'ONGOING' },
-  { label: 'Completed', value: 'COMPLETED' },
-  { label: 'Closed', value: 'CLOSED' },
+  { label: '全部', value: 'all' },
+  { label: '进行中', value: 'ONGOING' },
+  { label: '已完成', value: 'COMPLETED' },
+  { label: '已关闭', value: 'CLOSED' },
 ]
 
 const statusParamMap: Record<string, string> = {
@@ -22,15 +22,21 @@ const statusParamMap: Record<string, string> = {
 
 const pageSizeOptions = [6, 12, 24]
 
+const statusLabelMap: Record<string, string> = {
+  ONGOING: '进行中',
+  COMPLETED: '已完成',
+  CLOSED: '已关闭',
+}
+
 const fallbackTasks: DisplayTask[] = [
   {
     id: 1,
     taskNo: 'T-1001',
-    title: 'Share feedback',
+    title: '反馈分享',
     status: 'ONGOING',
     pointReward: 120,
     deadline: '2025-01-10',
-    description: 'Summarize what works well and what can improve.',
+    description: '总结哪些地方做得好，以及哪些地方可以改进。',
     createdBy: 0,
     createdUserType: '',
     createdAt: '',
@@ -40,11 +46,11 @@ const fallbackTasks: DisplayTask[] = [
   {
     id: 2,
     taskNo: 'T-1002',
-    title: 'Upload walkthrough',
+    title: '上传演示流程',
     status: 'ONGOING',
     pointReward: 220,
     deadline: '2025-01-14',
-    description: 'Record a walkthrough covering main flows.',
+    description: '录制包含主要流程的演示。',
     createdBy: 0,
     createdUserType: '',
     createdAt: '',
@@ -54,11 +60,11 @@ const fallbackTasks: DisplayTask[] = [
   {
     id: 3,
     taskNo: 'T-1003',
-    title: 'Bug bounty',
+    title: '漏洞悬赏',
     status: 'CLOSED',
     pointReward: 500,
     deadline: '2025-01-04',
-    description: 'Find and document high impact bugs.',
+    description: '发现并记录高影响漏洞。',
     createdBy: 0,
     createdUserType: '',
     createdAt: '',
@@ -68,11 +74,11 @@ const fallbackTasks: DisplayTask[] = [
   {
     id: 4,
     taskNo: 'T-1004',
-    title: 'Community guide',
+    title: '社区指南',
     status: 'COMPLETED',
     pointReward: 160,
     deadline: '2025-01-20',
-    description: 'Draft a concise community onboarding guide.',
+    description: '撰写简明的社区入门指南。',
     createdBy: 0,
     createdUserType: '',
     createdAt: '',
@@ -96,9 +102,10 @@ const pageStart = computed(() => (total.value === 0 ? 0 : (page.value - 1) * pag
 const pageEnd = computed(() => (total.value === 0 ? 0 : Math.min(total.value, page.value * pageSize.value)))
 
 function formatStatus(status: TaskStatus) {
-  if (!status) return 'Unknown'
-  if (typeof status === 'string') return status
-  return (status.label || status.name || status.code || 'Unknown').toString()
+  if (!status) return '未知'
+  const raw = typeof status === 'string' ? status : (status.label || status.name || status.code || '').toString()
+  const key = raw.toUpperCase()
+  return statusLabelMap[key] || raw || '未知'
 }
 
 function normalizeDeadline(deadline?: string) {
@@ -124,7 +131,7 @@ async function loadTasks() {
     }))
     total.value = typeof result?.total === 'number' ? result.total : records.length
   } catch (error) {
-    errorMessage.value = (error as ApiError)?.message || 'Unable to load tasks, showing fallback data'
+    errorMessage.value = (error as ApiError)?.message || '无法加载任务，已显示示例数据'
     const statusParam = activeFilter.value === 'all' ? null : activeFilter.value
     const filtered = fallbackTasks.filter((task) =>
       statusParam ? formatStatus(task.status).toUpperCase() === statusParam.toUpperCase() : true,
@@ -159,8 +166,11 @@ function changePage(step: number) {
 }
 
 function statusClass(task: DisplayTask) {
-  const label = formatStatus(task.status) || 'unknown'
-  const safe = label.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  const raw =
+    typeof task.status === 'string'
+      ? task.status
+      : (task.status?.code || task.status?.name || task.status?.label || 'unknown').toString()
+  const safe = raw.toLowerCase().replace(/[^a-z0-9]+/g, '-')
   return `status-${safe || 'unknown'}`
 }
 
@@ -172,8 +182,8 @@ onMounted(() => {
 <template>
   <section class="stack">
     <div class="section-title">
-      <h2>Tasks</h2>
-      <span class="hint">Fetch tasks from the API with pagination and status filters</span>
+      <h2>任务</h2>
+      <span class="hint">从接口获取任务，支持分页与状态筛选</span>
     </div>
     <div class="card">
       <div class="toolbar">
@@ -189,18 +199,18 @@ onMounted(() => {
           </button>
         </div>
         <label class="page-size">
-          <span>Page size</span>
+          <span>每页数量</span>
           <select :value="pageSize" @change="changePageSize(Number(($event.target as HTMLSelectElement).value))">
             <option v-for="size in pageSizeOptions" :key="size" :value="size">
-              {{ size }} / page
+              {{ size }} / 页
             </option>
           </select>
         </label>
       </div>
 
       <div v-if="errorMessage" class="error">{{ errorMessage }}</div>
-      <div v-if="loading" class="muted">Loading tasks...</div>
-      <div v-else-if="!tasks.length" class="muted empty">No tasks available</div>
+      <div v-if="loading" class="muted">任务加载中...</div>
+      <div v-else-if="!tasks.length" class="muted empty">暂无任务</div>
       <div v-else class="task-list">
         <router-link
           v-for="task in tasks"
@@ -217,8 +227,8 @@ onMounted(() => {
             {{ task.description }}
           </p>
           <div class="task__meta">
-            <span class="badge">+{{ task.pointReward }} pts</span>
-            <span v-if="task.deadline" class="muted">Deadline: {{ task.deadline }}</span>
+            <span class="badge">+{{ task.pointReward }} 积分</span>
+            <span v-if="task.deadline" class="muted">截止时间：{{ task.deadline }}</span>
             <span v-if="task.category" class="pill muted">{{ task.category }}</span>
           </div>
         </router-link>
@@ -226,20 +236,20 @@ onMounted(() => {
 
       <div class="pagination-bar">
         <div class="muted">
-          Showing {{ pageStart }}-{{ pageEnd }} of {{ total }} tasks
+          显示 {{ pageStart }}-{{ pageEnd }} / 共 {{ total }} 条任务
         </div>
         <div class="pager">
           <button class="btn btn-ghost" type="button" :disabled="page === 1" @click="changePage(-1)">
-            Prev
+            上一页
           </button>
-          <span class="muted">Page {{ page }} / {{ totalPages }}</span>
+          <span class="muted">第 {{ page }} / {{ totalPages }} 页</span>
           <button
             class="btn btn-ghost"
             type="button"
             :disabled="page === totalPages"
             @click="changePage(1)"
           >
-            Next
+            下一页
           </button>
         </div>
       </div>

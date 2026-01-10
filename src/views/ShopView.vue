@@ -49,7 +49,7 @@ async function loadRewards() {
       error.value =
         (fallbackErr as { message?: string })?.message ||
         (err as { message?: string })?.message ||
-        'Failed to load rewards.'
+        '加载奖励失败'
     }
   } finally {
     loading.value = false
@@ -67,7 +67,7 @@ async function addToCart(reward: Reward) {
     await cartStore.add({ rewardId: reward.id, quantity: 1 })
     window.alert('已加入购物车')
   } catch (err) {
-    error.value = (err as { message?: string })?.message || 'Failed to add to cart.'
+    error.value = (err as { message?: string })?.message || '加入购物车失败'
   }
 }
 
@@ -77,51 +77,51 @@ onMounted(loadRewards)
 <template>
   <section class="stack">
     <div class="section-title">
-      <h2>Shop / Search</h2>
-      <span class="hint">Backed by /api/rewards and /api/rewards/search (page, size, keyword, categoryId, onlyInStock).</span>
+      <h2>商城 / 搜索</h2>
+      <span class="hint">基于 /api/rewards 与 /api/rewards/search（参数：页码、每页数量、关键词、分类编号、是否有库存）。</span>
     </div>
     <div class="card search">
       <div class="search__controls">
-        <input v-model="filters.keyword" placeholder="Search reward name or number" />
+        <input v-model="filters.keyword" placeholder="搜索奖励名称或编号" />
         <input
           v-model="filters.categoryId"
           type="number"
           min="0"
           step="1"
-          placeholder="Category ID (optional)"
+          placeholder="分类编号（可选）"
         />
         <label class="checkbox">
           <input v-model="filters.onlyInStock" type="checkbox" />
-          Only in stock
+          仅显示有库存
         </label>
-        <button class="btn btn-primary" type="button" @click="triggerSearch">Search</button>
+        <button class="btn btn-primary" type="button" @click="triggerSearch">搜索</button>
       </div>
-      <div v-if="loading">Loading rewards...</div>
+      <div v-if="loading">奖励加载中...</div>
       <div v-else-if="error" class="error">{{ error }}</div>
-      <div v-else-if="!rewards.length" class="muted">No rewards found.</div>
+      <div v-else-if="!rewards.length" class="muted">未找到奖励</div>
       <div v-else class="grid grid-3">
         <div v-for="reward in rewards" :key="reward.rewardNo" class="card item">
           <div class="item__thumb" :class="{ 'item__thumb--empty': !firstImage(reward) }">
             <img v-if="firstImage(reward)" :src="firstImage(reward)" :alt="reward.name" />
-            <span v-else class="muted">No image</span>
+            <span v-else class="muted">无图片</span>
           </div>
           <div class="muted">#{{ reward.rewardNo }}</div>
           <div class="item__title">{{ reward.name }}</div>
-          <div class="muted">Points: {{ reward.pointCost }} | Stock: {{ reward.stock }}</div>
+          <div class="muted">积分：{{ reward.pointCost }} | 库存：{{ reward.stock }}</div>
           <div class="item__actions">
-            <router-link class="btn btn-ghost" :to="`/reward/${reward.rewardNo}`">Detail</router-link>
+            <router-link class="btn btn-ghost" :to="`/reward/${reward.rewardNo}`">详情</router-link>
             <button
               class="btn btn-primary"
               type="button"
               :disabled="reward.stock <= 0"
               @click="addToCart(reward)"
             >
-              Add to cart
+              加入购物车
             </button>
           </div>
         </div>
       </div>
-      <div class="muted">Total: {{ total }}</div>
+      <div class="muted">总数：{{ total }}</div>
     </div>
   </section>
 </template>

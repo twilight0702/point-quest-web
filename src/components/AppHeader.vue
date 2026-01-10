@@ -8,14 +8,14 @@ const isNavOpen = ref(false)
 const authStore = useAuthStore()
 
 const links = computed(() => [
-  { label: 'Home', to: '/' },
-  { label: 'Tasks', to: '/tasks' },
-  { label: 'Pools', to: '/pools' },
-  { label: 'Shop', to: '/shop' },
-  { label: 'Cart', to: '/cart' },
-  { label: 'Messages', to: '/messages' },
-  { label: 'Points', to: '/points' },
-  { label: 'Profile', to: '/profile' },
+  { label: '首页', to: '/' },
+  { label: '任务', to: '/tasks' },
+  { label: '奖池', to: '/pools' },
+  { label: '商城', to: '/shop' },
+  { label: '购物车', to: '/cart' },
+  { label: '消息', to: '/messages' },
+  { label: '积分', to: '/points' },
+  { label: '个人中心', to: '/profile' },
 ])
 
 const isActive = (path: string) => route.path.startsWith(path)
@@ -27,16 +27,16 @@ const displayName = computed(() => authStore.user?.username || authStore.user?.e
     <div class="header__bar">
       <div class="brand">
         <span class="brand__dot" />
-        <router-link to="/" class="brand__name">PointQuest</router-link>
+        <router-link to="/" class="brand__name">积分探险</router-link>
       </div>
 
       <button
         class="nav-toggle"
         type="button"
-        aria-label="toggle navigation"
+        aria-label="切换导航"
         @click="isNavOpen = !isNavOpen"
       >
-        ☰
+        菜单
       </button>
 
       <nav class="nav" :class="{ 'nav--open': isNavOpen }">
@@ -56,8 +56,8 @@ const displayName = computed(() => authStore.user?.username || authStore.user?.e
           <span class="user-pill">{{ displayName }}</span>
         </template>
         <template v-else>
-          <router-link to="/login" class="text-link">Login</router-link>
-          <router-link to="/register" class="primary-btn">Register</router-link>
+          <router-link to="/login" class="text-link">登录</router-link>
+          <router-link to="/register" class="primary-btn">注册</router-link>
         </template>
       </div>
     </div>

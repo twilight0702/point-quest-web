@@ -32,26 +32,26 @@ async function handleSubmit() {
 <template>
   <section class="card auth">
     <div>
-      <p class="pill">Account</p>
-      <h1>Register</h1>
+      <p class="pill">账号</p>
+      <h1>注册</h1>
       <p class="muted">注册后自动登录，请使用有效邮箱。</p>
     </div>
 
     <form class="auth__form" @submit.prevent="handleSubmit">
       <label>
-        <span>Username</span>
+        <span>用户名</span>
         <input
           v-model="form.username"
           required
           minlength="3"
           maxlength="32"
-          placeholder="unique username"
+          placeholder="用户名（唯一）"
           :disabled="submitting"
           autofocus
         />
       </label>
       <label>
-        <span>Email</span>
+        <span>邮箱</span>
         <input
           v-model="form.email"
           type="email"
@@ -61,7 +61,7 @@ async function handleSubmit() {
         />
       </label>
       <label>
-        <span>Password</span>
+        <span>密码</span>
         <input
           v-model="form.password"
           type="password"
@@ -73,24 +73,24 @@ async function handleSubmit() {
         />
       </label>
       <label>
-        <span>Confirm password</span>
+        <span>确认密码</span>
         <input
           v-model="form.confirm"
           type="password"
           required
           minlength="6"
           maxlength="64"
-          placeholder="Repeat password"
+          placeholder="再次输入密码"
           :disabled="submitting"
         />
       </label>
       <p v-if="error" class="error">{{ error }}</p>
       <button class="btn btn-primary" type="submit" :disabled="submitting">
-        {{ submitting ? 'Creating account...' : 'Create account' }}
+        {{ submitting ? '创建中...' : '创建账号' }}
       </button>
       <p class="muted">
-        Already registered?
-        <RouterLink to="/login">Login</RouterLink>
+        已有账号？
+        <RouterLink to="/login">去登录</RouterLink>
       </p>
     </form>
   </section>

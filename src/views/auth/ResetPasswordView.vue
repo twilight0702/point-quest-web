@@ -60,24 +60,24 @@ async function handleSubmit() {
 <template>
   <section class="card auth">
     <div>
-      <p class="pill">Account</p>
-      <h1>Reset password</h1>
-      <p class="muted">从邮件中打开链接，或手动粘贴 token 以设置新密码。</p>
+      <p class="pill">账号</p>
+      <h1>重置密码</h1>
+      <p class="muted">从邮件中打开链接，或手动粘贴令牌以设置新密码。</p>
     </div>
 
     <form class="auth__form" @submit.prevent="handleSubmit">
       <label>
-        <span>Reset token</span>
+        <span>重置令牌</span>
         <input
           v-model="form.token"
           required
-          placeholder="token"
+          placeholder="重置令牌"
           :disabled="submitting"
           autofocus
         />
       </label>
       <label>
-        <span>New password</span>
+        <span>新密码</span>
         <input
           v-model="form.newPassword"
           type="password"
@@ -89,14 +89,14 @@ async function handleSubmit() {
         />
       </label>
       <label>
-        <span>Confirm password</span>
+        <span>确认密码</span>
         <input
           v-model="form.confirm"
           type="password"
           required
           minlength="6"
           maxlength="64"
-          placeholder="Repeat password"
+          placeholder="再次输入密码"
           :disabled="submitting"
         />
       </label>
@@ -105,10 +105,10 @@ async function handleSubmit() {
         <p v-if="toast" class="toast">{{ toast }}</p>
       </transition>
       <button class="btn btn-primary" type="submit" :disabled="submitting || !canSubmit">
-        {{ submitting ? 'Resetting...' : 'Reset password' }}
+        {{ submitting ? '重置中...' : '重置密码' }}
       </button>
       <p class="muted">
-        没有 token？
+        没有令牌？
         <RouterLink to="/forgot-password">重新发送</RouterLink>
       </p>
     </form>

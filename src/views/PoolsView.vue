@@ -13,7 +13,7 @@ async function loadPools() {
     const res = await fetchPools({ page: 1, size: 6 })
     pools.value = res.records ?? []
   } catch (err) {
-    error.value = (err as { message?: string })?.message || 'Failed to load pools.'
+    error.value = (err as { message?: string })?.message || '加载奖池失败'
   } finally {
     loading.value = false
   }
@@ -25,12 +25,12 @@ onMounted(loadPools)
 <template>
   <section class="stack">
     <div class="section-title">
-      <h2>Reward Pools</h2>
-      <span class="hint">Fetched from /api/pools (paginated, includes items for each pool).</span>
+      <h2>奖池</h2>
+      <span class="hint">来自 /api/pools（分页，包含奖池条目）。</span>
     </div>
-    <div v-if="loading" class="card">Loading pools...</div>
+    <div v-if="loading" class="card">奖池加载中...</div>
     <div v-else-if="error" class="card error">{{ error }}</div>
-    <div v-else-if="!pools.length" class="card">No pools available.</div>
+    <div v-else-if="!pools.length" class="card">暂无奖池</div>
     <div v-else class="grid grid-3">
       <router-link
         v-for="pool in pools"
@@ -38,12 +38,12 @@ onMounted(loadPools)
         :to="`/pool/${pool.poolNo}`"
         class="card pool"
       >
-        <div class="muted">Pool #{{ pool.poolNo }}</div>
-        <div class="pool__title">{{ pool.title || 'Untitled pool' }}</div>
-        <p class="muted">{{ pool.description || 'No description provided.' }}</p>
+        <div class="muted">奖池 #{{ pool.poolNo }}</div>
+        <div class="pool__title">{{ pool.title || '未命名奖池' }}</div>
+        <p class="muted">{{ pool.description || '暂无描述' }}</p>
         <div class="pool__meta">
-          <span>{{ pool.pointCost }} pts</span>
-          <span>Status: {{ pool.status }}</span>
+          <span>{{ pool.pointCost }} 积分</span>
+          <span>状态：{{ pool.status }}</span>
         </div>
       </router-link>
     </div>

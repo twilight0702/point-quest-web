@@ -7,10 +7,10 @@ const route = useRoute()
 <template>
   <section class="card stack">
     <div class="section-title">
-      <h2>Message {{ route.params.id }}</h2>
-      <span class="hint">Mark as read via /api/messages/{id}/read</span>
+      <h2>消息 {{ route.params.id }}</h2>
+      <span class="hint">通过 /api/messages/{id}/read 标记已读</span>
     </div>
-    <p class="muted">Content body goes here. Display read/unread status and timestamp.</p>
-    <button class="btn btn-primary" type="button">Mark as read</button>
+    <p class="muted">这里展示消息正文、已读状态与时间戳。</p>
+    <button class="btn btn-primary" type="button">标记已读</button>
   </section>
 </template>

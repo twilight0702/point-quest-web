@@ -2,16 +2,16 @@
   <footer class="footer">
     <div class="footer__inner">
       <div>
-        <div class="footer__title">PointQuest</div>
+        <div class="footer__title">积分探险</div>
         <p class="footer__text">
-          Do tasks, earn points, redeem rewards. Stay on track with a unified flow.
+          做任务、赚积分、兑奖励。一条流程贯穿到底。
         </p>
       </div>
       <div class="footer__links">
-        <router-link to="/tasks">Tasks</router-link>
-        <router-link to="/shop">Shop</router-link>
-        <router-link to="/cart">Cart</router-link>
-        <router-link to="/messages">Messages</router-link>
+        <router-link to="/tasks">任务</router-link>
+        <router-link to="/shop">商城</router-link>
+        <router-link to="/cart">购物车</router-link>
+        <router-link to="/messages">消息</router-link>
       </div>
     </div>
   </footer>

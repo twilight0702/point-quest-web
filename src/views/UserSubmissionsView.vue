@@ -15,14 +15,22 @@ const errorMessage = ref('')
 const pageSizeOptions = [5, 10, 20]
 const totalPages = computed(() => (size.value > 0 ? Math.max(1, Math.ceil(total.value / size.value)) : 1))
 
+const statusLabelMap: Record<string, string> = {
+  PENDING: '待审核',
+  APPROVED: '已通过',
+  REJECTED: '已拒绝',
+}
+
 function formatStatus(status: TaskStatus) {
-  if (!status) return 'Unknown'
-  if (typeof status === 'string') return status
-  return (status.label || status.name || status.code || 'Unknown').toString()
+  if (!status) return '未知'
+  const raw = typeof status === 'string' ? status : (status.label || status.name || status.code || '').toString()
+  const key = raw.toUpperCase()
+  return statusLabelMap[key] || raw || '未知'
 }
 
 function statusClass(status: TaskStatus) {
-  const safe = formatStatus(status).toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  const raw = typeof status === 'string' ? status : (status.label || status.name || status.code || '').toString()
+  const safe = raw.toLowerCase().replace(/[^a-z0-9]+/g, '-')
   return `status-${safe || 'unknown'}`
 }
 
@@ -35,7 +43,7 @@ function getTaskTitle(submission: TaskSubmissionSummary) {
 }
 
 function getCreated(submission: TaskSubmissionSummary) {
-  return submission.createAt || 'N/A'
+  return submission.createAt || '无'
 }
 
 function viewDetail(submission: TaskSubmissionSummary) {
@@ -52,7 +60,7 @@ async function loadData() {
     submissions.value = res.records || []
     total.value = res.total ?? submissions.value.length
   } catch (error) {
-    errorMessage.value = (error as ApiError)?.message || 'Unable to load my submissions'
+    errorMessage.value = (error as ApiError)?.message || '无法加载我的提交'
   } finally {
     loading.value = false
   }
@@ -78,14 +86,14 @@ onMounted(loadData)
 <template>
   <section class="stack">
     <div class="section-title">
-      <h2>My Submissions</h2>
-      <span class="hint">Personal center - paginated submissions</span>
+      <h2>我的提交</h2>
+      <span class="hint">个人中心 - 分页提交记录</span>
     </div>
 
     <div class="card toolbar">
-      <div class="muted">Showing page {{ page }} of {{ totalPages }}</div>
+      <div class="muted">第 {{ page }} / {{ totalPages }} 页</div>
       <label class="inline">
-        <span>Page size</span>
+        <span>每页数量</span>
         <select :value="size" @change="changeSize(Number(($event.target as HTMLSelectElement).value))">
           <option v-for="opt in pageSizeOptions" :key="opt" :value="opt">{{ opt }}</option>
         </select>
@@ -93,9 +101,9 @@ onMounted(loadData)
     </div>
 
     <div class="card">
-      <div v-if="loading" class="muted">Loading submissions...</div>
+      <div v-if="loading" class="muted">提交加载中...</div>
       <div v-else-if="errorMessage" class="error">{{ errorMessage }}</div>
-      <div v-else-if="!submissions.length" class="muted">No submissions yet</div>
+      <div v-else-if="!submissions.length" class="muted">暂无提交</div>
       <div v-else class="list">
         <article v-for="item in submissions" :key="getSubmissionNo(item)" class="submission card">
           <header class="submission__header">
@@ -105,10 +113,10 @@ onMounted(loadData)
             </div>
             <div :class="['pill', statusClass(item.status)]">{{ formatStatus(item.status) }}</div>
           </header>
-          <p class="muted ellipsis">Task No: {{ item.taskNo }} · Reward +{{ item.pointReward }} pts</p>
+          <p class="muted ellipsis">任务编号：{{ item.taskNo }} · 奖励 +{{ item.pointReward }} 积分</p>
           <footer class="submission__footer">
-            <span class="muted">Created: {{ getCreated(item) }}</span>
-            <button class="btn btn-ghost" type="button" @click="viewDetail(item)">View detail</button>
+            <span class="muted">提交时间：{{ getCreated(item) }}</span>
+            <button class="btn btn-ghost" type="button" @click="viewDetail(item)">查看详情</button>
           </footer>
         </article>
       </div>
@@ -116,18 +124,18 @@ onMounted(loadData)
 
     <div class="pagination card" v-if="submissions.length">
       <button class="btn btn-ghost" type="button" :disabled="page === 1" @click="changePage(page - 1)">
-        Prev
+        上一页
       </button>
-      <span class="muted">Page {{ page }} / {{ totalPages }}</span>
+      <span class="muted">第 {{ page }} / {{ totalPages }} 页</span>
       <button
         class="btn btn-ghost"
         type="button"
         :disabled="page === totalPages"
         @click="changePage(page + 1)"
       >
-        Next
+        下一页
       </button>
-      <span class="muted">Total: {{ total }}</span>
+      <span class="muted">共 {{ total }} 条</span>
     </div>
   </section>
 </template>

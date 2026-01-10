@@ -31,10 +31,17 @@ const uploadError = ref('')
 
 const allowedMimes = ['image/jpeg', 'image/png', 'application/pdf', 'text/markdown', 'text/plain']
 
+const statusLabelMap: Record<string, string> = {
+  ONGOING: '进行中',
+  COMPLETED: '已完成',
+  CLOSED: '已关闭',
+}
+
 function formatStatus(status: TaskStatus) {
-  if (!status) return 'Unknown'
-  if (typeof status === 'string') return status
-  return (status.label || status.name || status.code || 'Unknown').toString()
+  if (!status) return '未知'
+  const raw = typeof status === 'string' ? status : (status.label || status.name || status.code || '').toString()
+  const key = raw.toUpperCase()
+  return statusLabelMap[key] || raw || '未知'
 }
 
 function formatDate(value?: string) {
@@ -49,7 +56,7 @@ async function loadTaskPreview() {
   try {
     taskPreview.value = await fetchTaskDetail(String(form.value.taskNo))
   } catch (error) {
-    submitError.value = (error as ApiError)?.message || 'Unable to load task info'
+    submitError.value = (error as ApiError)?.message || '无法加载任务信息'
   } finally {
     loadingPreview.value = false
   }
@@ -57,11 +64,11 @@ async function loadTaskPreview() {
 
 async function submit() {
   if (!form.value.taskNo) {
-    submitError.value = 'Please enter a task number'
+    submitError.value = '请输入任务编号'
     return
   }
   if (!form.value.evidenceText?.trim()) {
-    submitError.value = 'Please describe your delivery'
+    submitError.value = '请填写提交说明'
     return
   }
   submitting.value = true
@@ -76,13 +83,13 @@ async function submit() {
     submissionNo.value = res.submissionNo
     if (selectedFiles.value.length) {
       await uploadSubmissionFiles(res.submissionNo, selectedFiles.value)
-      uploadMessage.value = 'Files uploaded successfully'
+      uploadMessage.value = '文件上传成功'
     }
-    submitMessage.value = `Submitted (#${res.submissionNo}), awaiting review`
+    submitMessage.value = `提交成功（#${res.submissionNo}），等待审核`
     selectedFiles.value = []
     cleanupPreviews()
   } catch (error) {
-    submitError.value = (error as ApiError)?.message || 'Submit failed'
+    submitError.value = (error as ApiError)?.message || '提交失败'
   } finally {
     submitting.value = false
   }
@@ -109,7 +116,7 @@ function handleFiles(event: Event) {
   selectedFiles.value = []
   const filtered = files.filter((file) => {
     if (!fileAllowed(file)) {
-      uploadError.value = 'Only jpg, png, pdf, md files are allowed'
+      uploadError.value = '仅支持 jpg、png、pdf、md 文件'
       return false
     }
     return true
@@ -147,31 +154,31 @@ onBeforeUnmount(() => {
 <template>
   <section class="card stack">
     <div class="section-title">
-      <h2>Submit proof</h2>
-      <span class="hint">POST /api/tasks/{taskNo}/submissions</span>
+      <h2>提交证明</h2>
+      <span class="hint">接口：/api/tasks/{taskNo}/submissions</span>
     </div>
     <form class="stack" @submit.prevent="submit">
       <label class="field">
-        <span>Task No</span>
+        <span>任务编号</span>
         <div class="inline">
-          <input v-model="form.taskNo" required placeholder="e.g. T-1001" />
+          <input v-model="form.taskNo" required placeholder="例如 T-1001" />
           <button class="btn btn-ghost" type="button" :disabled="loadingPreview" @click="loadTaskPreview">
-            {{ loadingPreview ? 'Loading...' : 'Load task' }}
+            {{ loadingPreview ? '加载中...' : '加载任务' }}
           </button>
         </div>
       </label>
       <label class="field">
-        <span>Evidence description</span>
+        <span>证明说明</span>
         <textarea
           v-model="form.evidenceText"
           rows="4"
           required
-          placeholder="Describe what you delivered, links or notes"
+          placeholder="描述你的交付内容，可附链接或备注"
         ></textarea>
       </label>
       <div class="stack">
         <div class="field">
-          <span>Evidence files (jpg, png, pdf, md)</span>
+          <span>证明文件（jpg、png、pdf、md）</span>
           <label class="upload-box">
             <input
               type="file"
@@ -179,8 +186,8 @@ onBeforeUnmount(() => {
               multiple
               @change="handleFiles"
             />
-            <div>Choose files</div>
-            <p class="muted">Images preview here; others show filename</p>
+            <div>选择文件</div>
+            <p class="muted">图片在此预览，其他文件显示文件名</p>
           </label>
         </div>
         <div class="previews" v-if="filePreviews.length">
@@ -191,7 +198,7 @@ onBeforeUnmount(() => {
             <div class="thumb file" v-else>
               <span>{{ item.name }}</span>
             </div>
-            <button class="btn btn-ghost small" type="button" @click="removeFile(idx)">Remove</button>
+            <button class="btn btn-ghost small" type="button" @click="removeFile(idx)">移除</button>
           </div>
         </div>
         <div class="messages">
@@ -204,7 +211,7 @@ onBeforeUnmount(() => {
         <p v-if="submitError" class="error">{{ submitError }}</p>
       </div>
       <button class="btn btn-primary" type="submit" :disabled="submitting">
-        {{ submitting ? 'Submitting...' : 'Submit' }}
+        {{ submitting ? '提交中...' : '提交' }}
       </button>
     </form>
 
@@ -214,11 +221,11 @@ onBeforeUnmount(() => {
           <p class="pill small">#{{ taskPreview.taskNo }}</p>
           <div class="title">{{ taskPreview.title }}</div>
         </div>
-        <span class="badge">+{{ taskPreview.pointReward }} pts</span>
+        <span class="badge">+{{ taskPreview.pointReward }} 积分</span>
       </div>
       <p class="muted">{{ taskPreview.description }}</p>
       <div class="muted">
-        Deadline: {{ formatDate(taskPreview.deadline) || 'N/A' }} | Status: {{ formatStatus(taskPreview.status) }}
+        截止时间：{{ formatDate(taskPreview.deadline) || '无' }} | 状态：{{ formatStatus(taskPreview.status) }}
       </div>
     </div>
   </section>

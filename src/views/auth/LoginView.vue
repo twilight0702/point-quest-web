@@ -39,14 +39,14 @@ async function handleSubmit() {
 <template>
   <section class="card auth">
     <div>
-      <p class="pill">Account</p>
-      <h1>Login</h1>
-      <p class="muted">使用邮箱 + 密码登录。将自动保存 JWT 用于后续请求。</p>
+      <p class="pill">账号</p>
+      <h1>登录</h1>
+      <p class="muted">使用邮箱 + 密码登录。将自动保存登录令牌用于后续请求。</p>
     </div>
 
     <form class="auth__form" @submit.prevent="handleSubmit">
       <label>
-        <span>Email</span>
+        <span>邮箱</span>
         <input
           v-model="form.email"
           type="email"
@@ -57,7 +57,7 @@ async function handleSubmit() {
         />
       </label>
       <label>
-        <span>Password</span>
+        <span>密码</span>
         <input
           v-model="form.password"
           type="password"
@@ -76,11 +76,11 @@ async function handleSubmit() {
         <p v-if="toast" class="toast">{{ toast }}</p>
       </transition>
       <button class="btn btn-primary" type="submit" :disabled="submitting">
-        {{ submitting ? 'Logging in...' : 'Login' }}
+        {{ submitting ? '登录中...' : '登录' }}
       </button>
       <p class="muted">
-        No account?
-        <RouterLink to="/register">Register</RouterLink>
+        还没有账号？
+        <RouterLink to="/register">去注册</RouterLink>
       </p>
     </form>
   </section>

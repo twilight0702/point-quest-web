@@ -43,8 +43,8 @@ onMounted(loadCartIfNeeded)
 <template>
   <section class="stack">
     <div class="section-title">
-      <h2>Checkout</h2>
-      <span class="hint">接口：POST /api/checkout/submit，body = { address: string }</span>
+      <h2>结算</h2>
+      <span class="hint">接口：/api/checkout/submit，请求体包含收货地址。</span>
     </div>
 
     <div class="card stack">
@@ -92,7 +92,7 @@ onMounted(loadCartIfNeeded)
     <div class="card stack">
       <div class="section-title">
         <h3>提交</h3>
-        <span class="hint">响应：orderNo, totalPoints</span>
+        <span class="hint">响应：订单号、总积分</span>
       </div>
       <div v-if="error" class="error">{{ error }}</div>
       <div v-if="result" class="success">

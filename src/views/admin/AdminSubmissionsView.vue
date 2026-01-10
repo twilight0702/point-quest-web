@@ -1,14 +1,14 @@
 <template>
   <section class="stack">
     <div class="section-title">
-      <h2>Admin · Submissions</h2>
-      <span class="hint">Review PENDING submissions, approve/reject with comment and points.</span>
+      <h2>后台提交审核</h2>
+      <span class="hint">审核待提交，批准/驳回并附带评语与积分。</span>
     </div>
     <div class="card">
-      <div class="muted">List pending submissions with detail view.</div>
+      <div class="muted">列表展示待审核提交及详情。</div>
       <div class="actions">
-        <button class="btn btn-ghost" type="button">Reject</button>
-        <button class="btn btn-primary" type="button">Approve</button>
+        <button class="btn btn-ghost" type="button">驳回</button>
+        <button class="btn btn-primary" type="button">通过</button>
       </div>
     </div>
   </section>

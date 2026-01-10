@@ -39,7 +39,7 @@ async function loadReward() {
     reward.value = await fetchRewardDetail(rewardNo.value)
     activeImageIndex.value = 0
   } catch (err) {
-    error.value = (err as { message?: string })?.message || 'Failed to load reward.'
+    error.value = (err as { message?: string })?.message || '加载奖励失败'
     reward.value = null
   } finally {
     loading.value = false
@@ -64,7 +64,7 @@ async function addToCart() {
     await cartStore.add({ rewardId: reward.value.id, quantity: quantity.value })
     window.alert('已加入购物车')
   } catch (err) {
-    error.value = (err as { message?: string })?.message || 'Failed to add to cart.'
+    error.value = (err as { message?: string })?.message || '加入购物车失败'
   }
 }
 
@@ -85,11 +85,11 @@ watch(
     <div class="section-title">
       <div>
         <p class="pill">#{{ reward?.rewardNo || rewardNo }}</p>
-        <h2>{{ reward?.name || 'Reward detail' }}</h2>
+        <h2>{{ reward?.name || '奖励详情' }}</h2>
       </div>
-      <div class="hint">Data from /api/rewards/{{ rewardNo }}</div>
+      <div class="hint">数据来自 /api/rewards/{{ rewardNo }}</div>
     </div>
-    <div v-if="loading">Loading reward...</div>
+    <div v-if="loading">奖励加载中...</div>
     <div v-else>
       <div v-if="error" class="error">{{ error }}</div>
       <div v-if="reward" class="stack">
@@ -99,7 +99,7 @@ watch(
           </button>
           <div class="gallery__frame">
             <img v-if="currentImage" :src="currentImage" :alt="reward.name" />
-            <span v-else class="muted">No images</span>
+            <span v-else class="muted">暂无图片</span>
             <div v-if="imageList.length > 1" class="gallery__dots">
               <span
                 v-for="(url, idx) in imageList"
@@ -115,21 +115,21 @@ watch(
         </div>
         <div class="grid grid-3">
           <div class="stat">
-            <div class="label">Points required</div>
-            <div class="value">{{ reward.pointCost }} pts</div>
+            <div class="label">所需积分</div>
+            <div class="value">{{ reward.pointCost }} 积分</div>
           </div>
           <div class="stat">
-            <div class="label">Stock</div>
+            <div class="label">库存</div>
             <div class="value">{{ reward.stock }}</div>
           </div>
           <div class="stat">
-            <div class="label">Status</div>
+            <div class="label">状态</div>
             <div class="value">{{ reward.status }}</div>
           </div>
         </div>
-        <p class="muted">{{ reward.description || 'No description provided.' }}</p>
+        <p class="muted">{{ reward.description || '暂无描述' }}</p>
         <div class="quantity">
-          <span>Quantity</span>
+          <span>数量</span>
           <div class="quantity__controls">
             <button class="btn btn-ghost" type="button" @click="adjust(-1)">-</button>
             <input v-model.number="quantity" type="number" min="1" max="99" />
@@ -141,11 +141,11 @@ watch(
             :disabled="reward.stock <= 0"
             @click="addToCart"
           >
-            Add to cart
+            上一张
           </button>
         </div>
       </div>
-      <div v-else>Reward not found.</div>
+      <div v-else>未找到奖励</div>
     </div>
   </section>
 </template>

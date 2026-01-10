@@ -13,7 +13,7 @@ async function loadCart() {
   try {
     await cartStore.load()
   } catch (err) {
-    error.value = (err as { message?: string })?.message || 'Failed to load cart.'
+    error.value = (err as { message?: string })?.message || '加载购物车失败'
   }
 }
 
@@ -29,7 +29,7 @@ async function updateQuantity(rewardId: number, value: number) {
   try {
     await cartStore.update(rewardId, qty)
   } catch (err) {
-    error.value = (err as { message?: string })?.message || 'Failed to update cart.'
+    error.value = (err as { message?: string })?.message || '更新购物车失败'
   }
 }
 
@@ -44,7 +44,7 @@ async function removeItem(rewardId: number) {
   try {
     await cartStore.remove(rewardId)
   } catch (err) {
-    error.value = (err as { message?: string })?.message || 'Failed to remove item.'
+    error.value = (err as { message?: string })?.message || '移除商品失败'
   }
 }
 
@@ -53,7 +53,7 @@ async function clearCart() {
   try {
     await cartStore.clear()
   } catch (err) {
-    error.value = (err as { message?: string })?.message || 'Failed to clear cart.'
+    error.value = (err as { message?: string })?.message || '清空购物车失败'
   }
 }
 </script>
@@ -61,19 +61,19 @@ async function clearCart() {
 <template>
   <section class="stack">
     <div class="section-title">
-      <h2>Cart</h2>
-      <span class="hint">/api/cart snapshot: items, totalPoints, totalQuantity.</span>
+      <h2>购物车</h2>
+      <span class="hint">/api/cart 快照包含条目、总积分、总数量。</span>
     </div>
     <div class="card">
       <div v-if="error" class="error">{{ error }}</div>
-      <div v-if="loading">Loading cart...</div>
-      <div v-else-if="!items.length">Cart is empty.</div>
+      <div v-if="loading">购物车加载中...</div>
+      <div v-else-if="!items.length">购物车为空。</div>
       <template v-else>
         <div class="cart-row head">
-          <span>Item</span>
-          <span>Points</span>
-          <span>Qty (1..99)</span>
-          <span>Subtotal</span>
+          <span>商品</span>
+          <span>积分</span>
+          <span>数量 (1-99)</span>
+          <span>小计</span>
         </div>
         <div class="cart-row" v-for="item in items" :key="item.rewardId">
           <div>
@@ -90,22 +90,22 @@ async function clearCart() {
               @change="onQuantityInput(item.rewardId, $event)"
             />
             <button class="btn btn-ghost" type="button" @click="removeItem(item.rewardId)">
-              Remove
+              移除
             </button>
           </div>
           <div>{{ item.linePoints }}</div>
         </div>
         <div class="cart-footer">
-          <div>Total points</div>
+          <div>合计积分</div>
           <div class="value">{{ snapshot?.totalPoints ?? 0 }}</div>
         </div>
         <div class="cart-footer muted">
-          <div>Total quantity</div>
+          <div>总数量</div>
           <div class="value">{{ snapshot?.totalQuantity ?? 0 }}</div>
         </div>
         <div class="cart-actions">
-          <button class="btn btn-ghost" type="button" @click="clearCart">Clear cart</button>
-          <router-link class="btn btn-primary" to="/checkout">Go to checkout</router-link>
+          <button class="btn btn-ghost" type="button" @click="clearCart">清空购物车</button>
+          <router-link class="btn btn-primary" to="/checkout">去结算</router-link>
         </div>
       </template>
     </div>

@@ -21,14 +21,22 @@ const loadingTask = ref(false)
 const taskError = ref('')
 const imageErrors = ref<Record<string, boolean>>({})
 
+const statusLabelMap: Record<string, string> = {
+  PENDING: '待审核',
+  APPROVED: '已通过',
+  REJECTED: '已拒绝',
+}
+
 function formatStatus(status: TaskStatus) {
-  if (!status) return 'Unknown'
-  if (typeof status === 'string') return status
-  return (status.label || status.name || status.code || 'Unknown').toString()
+  if (!status) return '未知'
+  const raw = typeof status === 'string' ? status : (status.label || status.name || status.code || '').toString()
+  const key = raw.toUpperCase()
+  return statusLabelMap[key] || raw || '未知'
 }
 
 function statusClass(status: TaskStatus) {
-  const safe = formatStatus(status).toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  const raw = typeof status === 'string' ? status : (status.label || status.name || status.code || '').toString()
+  const safe = raw.toLowerCase().replace(/[^a-z0-9]+/g, '-')
   return `status-${safe || 'unknown'}`
 }
 
@@ -57,7 +65,7 @@ async function loadData() {
       loadTask(submission.value.taskNo)
     }
   } catch (error) {
-    errorMessage.value = (error as ApiError)?.message || 'Unable to load submission'
+    errorMessage.value = (error as ApiError)?.message || '无法加载提交详情'
   } finally {
     loading.value = false
   }
@@ -69,7 +77,7 @@ async function loadTask(taskNo: string) {
   try {
     task.value = await fetchTaskDetail(taskNo)
   } catch (error) {
-    taskError.value = (error as ApiError)?.message || 'Unable to load task detail'
+    taskError.value = (error as ApiError)?.message || '无法加载任务详情'
   } finally {
     loadingTask.value = false
   }
@@ -82,41 +90,41 @@ onMounted(loadData)
   <section class="stack">
     <div class="section-title">
       <div>
-        <p class="pill">Submission {{ submissionNo }}</p>
-        <h2>Submission detail</h2>
+        <p class="pill">提交 {{ submissionNo }}</p>
+        <h2>提交详情</h2>
       </div>
-      <RouterLink class="btn btn-ghost" to="/profile/submissions">Back to submissions</RouterLink>
+      <RouterLink class="btn btn-ghost" to="/profile/submissions">返回提交列表</RouterLink>
     </div>
 
     <div class="grid detail-grid">
       <div class="card stack">
         <div class="section-title">
-          <h3>Submission</h3>
-          <span v-if="submission?.taskNo" class="muted">Task {{ submission.taskNo }}</span>
+          <h3>提交信息</h3>
+          <span v-if="submission?.taskNo" class="muted">任务 {{ submission.taskNo }}</span>
         </div>
-        <div v-if="loading" class="muted">Loading submission...</div>
+        <div v-if="loading" class="muted">提交加载中...</div>
         <div v-else-if="errorMessage" class="error">{{ errorMessage }}</div>
         <div v-else-if="submission" class="stack">
           <div class="row">
-            <span class="label">Status</span>
+            <span class="label">状态</span>
             <span :class="['pill', statusClass(submission.status)]">{{ formatStatus(submission.status) }}</span>
           </div>
           <div class="row">
-            <span class="label">Submission No</span>
+            <span class="label">提交编号</span>
             <span class="muted">{{ submission.submissionNo }}</span>
           </div>
           <div class="row" v-if="submission.evidenceText">
-            <span class="label">Text</span>
+            <span class="label">文字说明</span>
             <span class="muted">{{ submission.evidenceText }}</span>
           </div>
           <div class="row">
-            <span class="label">Task</span>
-            <RouterLink class="link" :to="`/task/${submission.taskNo}`">View task {{ submission.taskNo }}</RouterLink>
+            <span class="label">任务</span>
+            <RouterLink class="link" :to="`/task/${submission.taskNo}`">查看任务 {{ submission.taskNo }}</RouterLink>
           </div>
           <div class="row attachments">
-            <span class="label">Evidence</span>
+            <span class="label">证明材料</span>
             <div class="stack">
-              <p v-if="!submission.evidencePreviewUrls?.length" class="muted">No files uploaded</p>
+              <p v-if="!submission.evidencePreviewUrls?.length" class="muted">暂无文件</p>
               <div v-else class="attachments__list">
                 <a
                   v-for="url in submission.evidencePreviewUrls"
@@ -137,39 +145,39 @@ onMounted(loadData)
             </div>
           </div>
         </div>
-        <div v-else class="muted">Submission not found</div>
+        <div v-else class="muted">未找到提交</div>
       </div>
 
       <div class="card stack">
         <div class="section-title">
-          <h3>Task Detail</h3>
-          <span class="hint">From GET /api/tasks/{taskNo}</span>
+          <h3>任务详情</h3>
+          <span class="hint">来自 /api/tasks/{taskNo}</span>
         </div>
-        <div v-if="loadingTask" class="muted">Loading task...</div>
+        <div v-if="loadingTask" class="muted">任务加载中...</div>
         <div v-else-if="taskError" class="error">{{ taskError }}</div>
         <div v-else-if="task" class="stack">
           <div class="row">
-            <span class="label">Title</span>
+            <span class="label">标题</span>
             <span class="value">{{ task.title }}</span>
           </div>
           <div class="row">
-            <span class="label">Reward</span>
-            <span class="value">+{{ task.pointReward }} pts</span>
+            <span class="label">奖励</span>
+            <span class="value">+{{ task.pointReward }} 积分</span>
           </div>
           <div class="row">
-            <span class="label">Deadline</span>
+            <span class="label">截止时间</span>
             <span class="muted">{{ task.deadline }}</span>
           </div>
           <div class="row">
-            <span class="label">Status</span>
+            <span class="label">状态</span>
             <span>{{ formatStatus(task.status) }}</span>
           </div>
           <div class="row description">
-            <span class="label">Description</span>
-            <p class="muted">{{ task.description || 'No description' }}</p>
+            <span class="label">描述</span>
+            <p class="muted">{{ task.description || '暂无描述' }}</p>
           </div>
         </div>
-        <div v-else class="muted">Task not found</div>
+        <div v-else class="muted">未找到任务</div>
       </div>
     </div>
   </section>

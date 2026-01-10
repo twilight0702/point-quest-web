@@ -1,16 +1,14 @@
 <template>
   <section class="stack">
     <div class="section-title">
-      <h2>Admin · Rewards</h2>
-      <span class="hint"
-        >Create/edit rewards, adjust stock with optimistic lock (version), on/offline.</span
-      >
+      <h2>后台奖励</h2>
+      <span class="hint">创建/编辑奖励，使用乐观锁（版本）调整库存，上下架。</span>
     </div>
     <div class="card">
-      <div class="muted">Manage reward inventory and status.</div>
+      <div class="muted">管理奖励库存与状态。</div>
       <div class="actions">
-        <button class="btn btn-ghost" type="button">Adjust stock</button>
-        <button class="btn btn-primary" type="button">New reward</button>
+        <button class="btn btn-ghost" type="button">调整库存</button>
+        <button class="btn btn-primary" type="button">新建奖励</button>
       </div>
     </div>
   </section>
