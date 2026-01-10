@@ -93,6 +93,15 @@ export interface RegisterPayload {
   password: string
 }
 
+export interface ForgotPasswordRequestPayload {
+  email: string
+}
+
+export interface ResetPasswordPayload {
+  token: string
+  newPassword: string
+}
+
 export interface AuthResult {
   token: string
   user?: UserInfo

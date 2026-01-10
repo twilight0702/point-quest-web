@@ -67,6 +67,10 @@ async function handleSubmit() {
           :disabled="submitting"
         />
       </label>
+      <p class="muted">
+        忘记密码？
+        <RouterLink to="/forgot-password">找回密码</RouterLink>
+      </p>
       <p v-if="error" class="error">{{ error }}</p>
       <transition name="fade">
         <p v-if="toast" class="toast">{{ toast }}</p>
