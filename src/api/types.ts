@@ -33,6 +33,48 @@ export interface PageResult<T> {
   countId?: string
 }
 
+export interface MyPoints {
+  balance: number
+  updatedAt?: string
+}
+
+export interface PointLedgerEntry {
+  delta: number
+  refType?: string
+  refId?: number
+  remark?: string
+  createdAt?: string
+}
+
+export interface PoolDrawRecord {
+  poolNo: string
+  rewardId: number
+  rewardNo?: string
+  rewardName?: string
+  pointCost: number
+  createdAt?: string
+}
+
+export interface OrderSummary {
+  orderNo: string
+  totalPoints: number
+  status: string
+  createdAt: string
+  itemCount: number
+}
+
+export interface OrderItem {
+  rewardId: number
+  rewardName: string
+  pointCost: number
+  quantity: number
+}
+
+export interface OrderDetail extends OrderSummary {
+  address?: string
+  items: OrderItem[]
+}
+
 export interface UserInfo {
   id?: number
   username: string
@@ -64,6 +106,8 @@ export interface Reward {
   pointCost: number
   status: string
   stock: number
+  imageUrls?: string[]
+  imageUrl?: string
   categoryIds?: number[]
   categoryNames?: string[]
   createdAt?: string

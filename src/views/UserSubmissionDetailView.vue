@@ -85,7 +85,7 @@ onMounted(loadData)
         <p class="pill">Submission {{ submissionNo }}</p>
         <h2>Submission detail</h2>
       </div>
-      <RouterLink class="btn btn-ghost" to="/profile">Back to profile</RouterLink>
+      <RouterLink class="btn btn-ghost" to="/profile/submissions">Back to submissions</RouterLink>
     </div>
 
     <div class="grid detail-grid">

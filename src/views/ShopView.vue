@@ -26,6 +26,10 @@ function buildParams() {
   }
 }
 
+function firstImage(reward: Reward) {
+  return reward.imageUrls?.[0] || reward.imageUrl
+}
+
 async function loadRewards() {
   loading.value = true
   error.value = null
@@ -97,6 +101,10 @@ onMounted(loadRewards)
       <div v-else-if="!rewards.length" class="muted">No rewards found.</div>
       <div v-else class="grid grid-3">
         <div v-for="reward in rewards" :key="reward.rewardNo" class="card item">
+          <div class="item__thumb" :class="{ 'item__thumb--empty': !firstImage(reward) }">
+            <img v-if="firstImage(reward)" :src="firstImage(reward)" :alt="reward.name" />
+            <span v-else class="muted">No image</span>
+          </div>
           <div class="muted">#{{ reward.rewardNo }}</div>
           <div class="item__title">{{ reward.name }}</div>
           <div class="muted">Points: {{ reward.pointCost }} | Stock: {{ reward.stock }}</div>
@@ -145,6 +153,29 @@ select {
 .item {
   display: grid;
   gap: 8px;
+}
+
+.item__thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: linear-gradient(135deg, #f4f6fb, #eef2ff);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border);
+}
+
+.item__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item__thumb--empty {
+  color: var(--color-text-muted);
+  font-weight: 700;
+  font-size: 14px;
 }
 
 .item__title {
