@@ -51,8 +51,7 @@ watch(poolNo, loadPool)
 <template>
   <section class="stack">
     <div class="section-title">
-      <h2>{{ pool?.title || `奖池 ${poolNo}` }}</h2>
-      <span class="hint">奖池编号：{{ poolNo }}</span>
+      <h2>{{ pool?.title || '奖池详情' }}</h2>
     </div>
     <div v-if="loading" class="card">奖池加载中...</div>
     <div v-else>
@@ -71,7 +70,7 @@ watch(poolNo, loadPool)
           <div class="draw-row">
             <div>
               <strong>抽卡</strong>
-              <div class="muted">接口：/api/pools/{{ poolNo }}/draw</div>
+              <div class="muted">接口：/api/pools/{poolNo}/draw</div>
             </div>
             <button class="btn btn-primary" type="button" :disabled="drawing" @click="draw">
               {{ drawing ? '抽卡中...' : '抽一次' }}
@@ -79,8 +78,7 @@ watch(poolNo, loadPool)
           </div>
           <div v-if="drawError" class="error">{{ drawError }}</div>
           <div v-if="drawResult" class="draw-result">
-            <div>奖池：{{ drawResult.poolNo }}</div>
-            <div>奖励：{{ drawResult.rewardName }}（#{{ drawResult.rewardNo }}）</div>
+            <div>奖励：{{ drawResult.rewardName }}</div>
             <div>消耗积分：{{ drawResult.pointCost }}</div>
             <div>剩余积分：{{ drawResult.remainingPoints }}</div>
           </div>
@@ -88,7 +86,6 @@ watch(poolNo, loadPool)
 
         <div class="grid grid-3">
           <div v-for="item in items" :key="item.rewardId" class="card reward">
-            <div class="muted">#{{ item.rewardNo }}</div>
             <div class="reward__title">{{ item.rewardName }}</div>
             <div class="muted">
               积分：{{ item.pointCost }} | 状态：{{ item.rewardStatus }}

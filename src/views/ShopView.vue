@@ -82,7 +82,7 @@ onMounted(loadRewards)
     </div>
     <div class="card search">
       <div class="search__controls">
-        <input v-model="filters.keyword" placeholder="搜索奖励名称或编号" />
+        <input v-model="filters.keyword" placeholder="搜索奖励名称" />
         <input
           v-model="filters.categoryId"
           type="number"
@@ -105,7 +105,6 @@ onMounted(loadRewards)
             <img v-if="firstImage(reward)" :src="firstImage(reward)" :alt="reward.name" />
             <span v-else class="muted">无图片</span>
           </div>
-          <div class="muted">#{{ reward.rewardNo }}</div>
           <div class="item__title">{{ reward.name }}</div>
           <div class="muted">积分：{{ reward.pointCost }} | 库存：{{ reward.stock }}</div>
           <div class="item__actions">

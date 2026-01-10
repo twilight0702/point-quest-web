@@ -77,7 +77,6 @@ async function clearCart() {
         </div>
         <div class="cart-row" v-for="item in items" :key="item.rewardId">
           <div>
-            <div class="muted">#{{ item.rewardNo }}</div>
             <div>{{ item.name }}</div>
           </div>
           <div>{{ item.pointCost }}</div>

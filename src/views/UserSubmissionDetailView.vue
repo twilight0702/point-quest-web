@@ -90,7 +90,6 @@ onMounted(loadData)
   <section class="stack">
     <div class="section-title">
       <div>
-        <p class="pill">提交 {{ submissionNo }}</p>
         <h2>提交详情</h2>
       </div>
       <RouterLink class="btn btn-ghost" to="/profile/submissions">返回提交列表</RouterLink>
@@ -100,7 +99,6 @@ onMounted(loadData)
       <div class="card stack">
         <div class="section-title">
           <h3>提交信息</h3>
-          <span v-if="submission?.taskNo" class="muted">任务 {{ submission.taskNo }}</span>
         </div>
         <div v-if="loading" class="muted">提交加载中...</div>
         <div v-else-if="errorMessage" class="error">{{ errorMessage }}</div>
@@ -109,17 +107,13 @@ onMounted(loadData)
             <span class="label">状态</span>
             <span :class="['pill', statusClass(submission.status)]">{{ formatStatus(submission.status) }}</span>
           </div>
-          <div class="row">
-            <span class="label">提交编号</span>
-            <span class="muted">{{ submission.submissionNo }}</span>
-          </div>
           <div class="row" v-if="submission.evidenceText">
             <span class="label">文字说明</span>
             <span class="muted">{{ submission.evidenceText }}</span>
           </div>
           <div class="row">
             <span class="label">任务</span>
-            <RouterLink class="link" :to="`/task/${submission.taskNo}`">查看任务 {{ submission.taskNo }}</RouterLink>
+            <RouterLink class="link" :to="`/task/${submission.taskNo}`">查看任务</RouterLink>
           </div>
           <div class="row attachments">
             <span class="label">证明材料</span>

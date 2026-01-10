@@ -39,7 +39,7 @@ function getSubmissionNo(submission: TaskSubmissionSummary) {
 }
 
 function getTaskTitle(submission: TaskSubmissionSummary) {
-  return submission.taskTitle || submission.taskNo || '-'
+  return submission.taskTitle || '任务'
 }
 
 function getCreated(submission: TaskSubmissionSummary) {
@@ -108,12 +108,11 @@ onMounted(loadData)
         <article v-for="item in submissions" :key="getSubmissionNo(item)" class="submission card">
           <header class="submission__header">
             <div>
-              <div class="muted">#{{ getSubmissionNo(item) }}</div>
               <div class="title">{{ getTaskTitle(item) }}</div>
             </div>
             <div :class="['pill', statusClass(item.status)]">{{ formatStatus(item.status) }}</div>
           </header>
-          <p class="muted ellipsis">任务编号：{{ item.taskNo }} · 奖励 +{{ item.pointReward }} 积分</p>
+          <p class="muted ellipsis">奖励 +{{ item.pointReward }} 积分</p>
           <footer class="submission__footer">
             <span class="muted">提交时间：{{ getCreated(item) }}</span>
             <button class="btn btn-ghost" type="button" @click="viewDetail(item)">查看详情</button>

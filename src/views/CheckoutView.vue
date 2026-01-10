@@ -63,7 +63,6 @@ onMounted(loadCartIfNeeded)
         </div>
         <div class="cart-row" v-for="item in snapshot.items" :key="item.rewardId">
           <div>
-            <div class="muted">#{{ item.rewardNo }}</div>
             <div>{{ item.name }}</div>
           </div>
           <div>{{ item.pointCost }}</div>
@@ -96,7 +95,7 @@ onMounted(loadCartIfNeeded)
       </div>
       <div v-if="error" class="error">{{ error }}</div>
       <div v-if="result" class="success">
-        提交成功，订单号 {{ result.orderNo }}，总积分 {{ result.totalPoints }}
+        提交成功，总积分 {{ result.totalPoints }}
       </div>
       <button class="btn btn-primary" type="button" :disabled="!canSubmit || submitting" @click="submit">
         {{ submitting ? '提交中...' : '提交订单' }}

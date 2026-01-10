@@ -29,12 +29,8 @@ function submissionKey(item: TaskSubmissionSummary) {
   return item.submissionNo
 }
 
-function formatSubmissionNo(item: TaskSubmissionSummary) {
-  return item.submissionNo || '-'
-}
-
 function formatTask(item: TaskSubmissionSummary) {
-  return item.taskTitle || item.taskNo || '-'
+  return item.taskTitle || '任务'
 }
 
 function formatCreated(item: TaskSubmissionSummary) {
@@ -72,7 +68,7 @@ onMounted(loadSubmissions)
       <div class="card stat">
         <div class="label">最近变动</div>
         <div class="value">+120 积分</div>
-        <p class="muted">来自提交 #1020</p>
+        <p class="muted">来自提交记录</p>
       </div>
       <div class="card stat">
         <div class="label">待审核</div>
@@ -110,10 +106,9 @@ onMounted(loadSubmissions)
           <div :class="['delta', statusClass(item.status)]">{{ formatStatus(item.status) }}</div>
           <div>
             <div class="muted">{{ formatCreated(item) }}</div>
-            <div>提交 {{ formatSubmissionNo(item) }} · {{ formatTask(item) }}</div>
+            <div>任务：{{ formatTask(item) }}</div>
             <div class="muted ellipsis">+{{ item.pointReward }} 积分</div>
           </div>
-          <div class="muted">{{ item.taskNo }}</div>
         </div>
       </div>
     </div>
@@ -180,7 +175,7 @@ onMounted(loadSubmissions)
 }
 
 .submissions .row {
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr;
 }
 
 .error {

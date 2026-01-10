@@ -219,7 +219,6 @@ onMounted(() => {
           class="task card"
         >
           <div class="task__header">
-            <span class="pill small">#{{ task.taskNo }}</span>
             <div :class="['task__status', statusClass(task)]">{{ formatStatus(task.status) }}</div>
           </div>
           <div class="task__title">{{ task.title }}</div>

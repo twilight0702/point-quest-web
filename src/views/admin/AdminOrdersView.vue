@@ -6,12 +6,12 @@
     </div>
     <div class="card">
       <div class="order-row head">
-        <span>订单号</span>
+        <span>订单</span>
         <span>状态</span>
         <span>积分</span>
       </div>
       <div class="order-row" v-for="i in 3" :key="i">
-        <span>ORD-2025-00{{ i }}</span>
+        <span>订单记录 {{ i }}</span>
         <span class="pill">已发货</span>
         <span>520</span>
       </div>

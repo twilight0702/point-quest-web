@@ -84,10 +84,9 @@ watch(
   <section class="card stack">
     <div class="section-title">
       <div>
-        <p class="pill">#{{ reward?.rewardNo || rewardNo }}</p>
         <h2>{{ reward?.name || '奖励详情' }}</h2>
       </div>
-      <div class="hint">数据来自 /api/rewards/{{ rewardNo }}</div>
+      <div class="hint">数据来自 /api/rewards/{rewardNo}</div>
     </div>
     <div v-if="loading">奖励加载中...</div>
     <div v-else>
@@ -95,7 +94,7 @@ watch(
       <div v-if="reward" class="stack">
         <div class="gallery" :class="{ 'gallery--empty': !imageList.length }">
           <button class="btn btn-ghost gallery__nav" type="button" :disabled="!canNavigate" @click="prevImage">
-            ‹
+            上一张
           </button>
           <div class="gallery__frame">
             <img v-if="currentImage" :src="currentImage" :alt="reward.name" />
@@ -110,7 +109,7 @@ watch(
             </div>
           </div>
           <button class="btn btn-ghost gallery__nav" type="button" :disabled="!canNavigate" @click="nextImage">
-            ›
+            下一张
           </button>
         </div>
         <div class="grid grid-3">
@@ -141,7 +140,7 @@ watch(
             :disabled="reward.stock <= 0"
             @click="addToCart"
           >
-            上一张
+            加入购物车
           </button>
         </div>
       </div>

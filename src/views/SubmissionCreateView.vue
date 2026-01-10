@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   fetchTaskDetail,
@@ -19,7 +19,6 @@ const form = ref({
 const submitting = ref(false)
 const submitMessage = ref('')
 const submitError = ref('')
-const submissionNo = ref('')
 
 const taskPreview = ref<Task | null>(null)
 const loadingPreview = ref(false)
@@ -36,6 +35,8 @@ const statusLabelMap: Record<string, string> = {
   COMPLETED: '已完成',
   CLOSED: '已关闭',
 }
+
+const hasTask = computed(() => Boolean(form.value.taskNo))
 
 function formatStatus(status: TaskStatus) {
   if (!status) return '未知'
@@ -64,7 +65,7 @@ async function loadTaskPreview() {
 
 async function submit() {
   if (!form.value.taskNo) {
-    submitError.value = '请输入任务编号'
+    submitError.value = '请从任务详情进入后提交'
     return
   }
   if (!form.value.evidenceText?.trim()) {
@@ -80,12 +81,11 @@ async function submit() {
     const res = await submitTaskProof(String(form.value.taskNo), {
       evidenceText: form.value.evidenceText,
     })
-    submissionNo.value = res.submissionNo
     if (selectedFiles.value.length) {
       await uploadSubmissionFiles(res.submissionNo, selectedFiles.value)
       uploadMessage.value = '文件上传成功'
     }
-    submitMessage.value = `提交成功（#${res.submissionNo}），等待审核`
+    submitMessage.value = '提交成功，等待审核'
     selectedFiles.value = []
     cleanupPreviews()
   } catch (error) {
@@ -157,16 +157,10 @@ onBeforeUnmount(() => {
       <h2>提交证明</h2>
       <span class="hint">接口：/api/tasks/{taskNo}/submissions</span>
     </div>
+
+    <p v-if="!hasTask" class="muted">请从任务详情进入此页面后提交。</p>
+
     <form class="stack" @submit.prevent="submit">
-      <label class="field">
-        <span>任务编号</span>
-        <div class="inline">
-          <input v-model="form.taskNo" required placeholder="例如 T-1001" />
-          <button class="btn btn-ghost" type="button" :disabled="loadingPreview" @click="loadTaskPreview">
-            {{ loadingPreview ? '加载中...' : '加载任务' }}
-          </button>
-        </div>
-      </label>
       <label class="field">
         <span>证明说明</span>
         <textarea
@@ -210,7 +204,7 @@ onBeforeUnmount(() => {
         <p v-if="submitMessage" class="success">{{ submitMessage }}</p>
         <p v-if="submitError" class="error">{{ submitError }}</p>
       </div>
-      <button class="btn btn-primary" type="submit" :disabled="submitting">
+      <button class="btn btn-primary" type="submit" :disabled="submitting || !hasTask">
         {{ submitting ? '提交中...' : '提交' }}
       </button>
     </form>
@@ -218,7 +212,6 @@ onBeforeUnmount(() => {
     <div v-if="taskPreview" class="preview card">
       <div class="preview__title">
         <div>
-          <p class="pill small">#{{ taskPreview.taskNo }}</p>
           <div class="title">{{ taskPreview.title }}</div>
         </div>
         <span class="badge">+{{ taskPreview.pointReward }} 积分</span>
@@ -236,12 +229,6 @@ onBeforeUnmount(() => {
   display: grid;
   gap: 6px;
   font-weight: 600;
-}
-
-.inline {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
 }
 
 input,
@@ -337,9 +324,5 @@ textarea {
 .title {
   font-size: 18px;
   font-weight: 800;
-}
-
-.pill.small {
-  padding: 4px 8px;
 }
 </style>

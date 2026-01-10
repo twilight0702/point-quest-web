@@ -49,7 +49,6 @@ onMounted(() => {
   <section class="card stack">
     <div class="section-title">
       <div>
-        <p class="pill">任务 {{ task?.taskNo || taskNo }}</p>
         <h2>{{ task?.title || '任务详情与要求' }}</h2>
       </div>
       <RouterLink v-if="taskNo" class="btn btn-primary" :to="`/submission/new?taskNo=${taskNo}`">

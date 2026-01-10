@@ -295,7 +295,6 @@ onMounted(() => {
           <div>
             <div class="muted">{{ formatDate(record.createdAt) }}</div>
             <div class="title">{{ record.rewardName || '奖励' }}</div>
-            <div class="muted">奖池 {{ record.poolNo }}</div>
           </div>
           <div class="muted">-{{ record.pointCost }} 积分</div>
         </div>
@@ -323,7 +322,6 @@ onMounted(() => {
       <div v-else class="order-list">
         <div class="order-row" v-for="order in orders" :key="order.orderNo">
           <div>
-            <div class="muted">#{{ order.orderNo }}</div>
             <div class="title">{{ order.itemCount }} 件商品 · {{ order.totalPoints }} 积分</div>
             <div class="muted">{{ formatDate(order.createdAt) }}</div>
           </div>
@@ -354,7 +352,7 @@ onMounted(() => {
       <div v-else-if="activeOrder" class="card order-detail">
         <div class="section-title small">
           <div>
-            <h4>订单 {{ activeOrder.orderNo }}</h4>
+            <h4>订单详情</h4>
             <span class="hint">{{ formatStatus(activeOrder.status) }} · {{ formatDate(activeOrder.createdAt) }}</span>
           </div>
           <div class="muted">合计 {{ activeOrder.totalPoints }} 积分</div>

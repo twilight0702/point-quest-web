@@ -38,7 +38,6 @@ onMounted(loadPools)
         :to="`/pool/${pool.poolNo}`"
         class="card pool"
       >
-        <div class="muted">奖池 #{{ pool.poolNo }}</div>
         <div class="pool__title">{{ pool.title || '未命名奖池' }}</div>
         <p class="muted">{{ pool.description || '暂无描述' }}</p>
         <div class="pool__meta">
