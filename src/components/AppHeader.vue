@@ -13,7 +13,6 @@ const links = computed(() => [
   { label: '奖池', to: '/pools' },
   { label: '商城', to: '/shop' },
   { label: '购物车', to: '/cart' },
-  { label: '消息', to: '/messages' },
   { label: '积分', to: '/points' },
   { label: '个人中心', to: '/profile' },
 ])

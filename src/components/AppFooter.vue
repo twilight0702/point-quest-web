@@ -11,7 +11,6 @@
         <router-link to="/tasks">任务</router-link>
         <router-link to="/shop">商城</router-link>
         <router-link to="/cart">购物车</router-link>
-        <router-link to="/messages">消息</router-link>
       </div>
     </div>
   </footer>
