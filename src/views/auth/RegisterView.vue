@@ -12,6 +12,10 @@ const submitting = computed(() => authStore.loading)
 
 async function handleSubmit() {
   error.value = ''
+  if (form.value.password.length < 6) {
+    error.value = '密码至少 6 位'
+    return
+  }
   if (form.value.password !== form.value.confirm) {
     error.value = '两次输入的密码不一致'
     return

@@ -1,48 +1,49 @@
-# point-quest-web
+# PointQuest Web
 
-This template should help get you started developing with Vue 3 in Vite.
+PointQuest Web 是一个面向“任务赚积分、积分换奖励”的前端项目，覆盖任务、奖池、商城、购物车、结算、站内消息与管理端等核心流程。
 
-## Recommended IDE Setup
+## 功能概览
+- 用户端：任务浏览与提交、积分中心与流水、奖池与商城浏览/搜索、购物车与结算、站内消息
+- 管理端：任务/奖品/奖池配置、提交审核、消息群发、订单查看
+- 登录与权限：需要登录的路由自动跳转到登录页
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## 技术栈
+- Vue 3 + Vite + TypeScript
+- Vue Router + Pinia
+- Axios
+- ESLint + Prettier
 
-## Recommended Browser Setup
+## 环境要求
+- Node.js: `^20.19.0 || >=22.12.0`
+- 包管理器：`pnpm`
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
+## 快速开始
 ```sh
 pnpm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 pnpm dev
 ```
 
-### Type-Check, Compile and Minify for Production
-
+## 构建与检查
 ```sh
 pnpm build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
+pnpm preview
+pnpm type-check
 pnpm lint
+pnpm format
 ```
+
+## 环境变量
+后端接口默认以 `/api` 为前缀，可通过 `VITE_API_BASE` 指定。
+```sh
+# .env.local
+VITE_API_BASE=http://localhost:8080/api
+```
+
+## 路由入口
+- 用户端：`/`, `/tasks`, `/pools`, `/shop`, `/cart`, `/checkout`, `/points`, `/messages`, `/profile`
+- 管理端：`/admin/login`, `/admin`
+
+## 文档
+- 需求与流程说明：`docs/requirements.md`
+- 接口与说明：`docs/apis.md`
+- OpenAPI：`docs/*.openapi.json`

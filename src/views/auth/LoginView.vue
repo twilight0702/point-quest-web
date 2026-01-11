@@ -25,6 +25,10 @@ function showToast(message: string, duration = 1800) {
 
 async function handleSubmit() {
   error.value = ''
+  if (form.value.password.length < 6) {
+    error.value = '密码至少 6 位'
+    return
+  }
   try {
     await authStore.login({ ...form.value })
     showToast('登录成功，欢迎回来')

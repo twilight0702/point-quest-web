@@ -123,6 +123,11 @@ export interface Reward {
   updatedAt?: string
 }
 
+export interface Category {
+  id: number
+  name: string
+}
+
 export interface PoolItem {
   rewardId: number
   rewardName: string

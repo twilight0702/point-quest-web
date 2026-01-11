@@ -7,19 +7,6 @@ interface DisplayTask extends Task {
   category?: string
 }
 
-const filters = [
-  { label: '全部', value: 'all' },
-  { label: '进行中', value: 'ONGOING' },
-  { label: '已完成', value: 'COMPLETED' },
-  { label: '已关闭', value: 'CLOSED' },
-]
-
-const statusParamMap: Record<string, string> = {
-  ONGOING: 'ONGOING',
-  COMPLETED: 'COMPLETED',
-  CLOSED: 'CLOSED',
-}
-
 const pageSizeOptions = [6, 12, 24]
 
 const statusLabelMap: Record<string, string> = {
@@ -88,7 +75,6 @@ const fallbackTasks: DisplayTask[] = [
 ]
 
 const tasks = ref<DisplayTask[]>([])
-const activeFilter = ref(filters[0].value)
 const page = ref(1)
 const pageSize = ref(pageSizeOptions[0])
 const total = ref(0)
@@ -117,12 +103,9 @@ async function loadTasks() {
   loading.value = true
   errorMessage.value = ''
   try {
-    const statusParam =
-      activeFilter.value === 'all' ? undefined : statusParamMap[activeFilter.value] || activeFilter.value
     const result = await fetchTasks({
       page: page.value,
       size: pageSize.value,
-      status: statusParam,
     })
     const records = result?.records ?? []
     tasks.value = records.map((item) => ({
@@ -132,23 +115,12 @@ async function loadTasks() {
     total.value = typeof result?.total === 'number' ? result.total : records.length
   } catch (error) {
     errorMessage.value = (error as ApiError)?.message || '无法加载任务，已显示示例数据'
-    const statusParam = activeFilter.value === 'all' ? null : activeFilter.value
-    const filtered = fallbackTasks.filter((task) =>
-      statusParam ? formatStatus(task.status).toUpperCase() === statusParam.toUpperCase() : true,
-    )
-    total.value = filtered.length
+    total.value = fallbackTasks.length
     const start = (page.value - 1) * pageSize.value
-    tasks.value = filtered.slice(start, start + pageSize.value)
+    tasks.value = fallbackTasks.slice(start, start + pageSize.value)
   } finally {
     loading.value = false
   }
-}
-
-function selectFilter(value: string) {
-  if (activeFilter.value === value) return
-  activeFilter.value = value
-  page.value = 1
-  loadTasks()
 }
 
 function changePageSize(size: number) {
@@ -186,17 +158,6 @@ onMounted(() => {
     </div>
     <div class="card">
       <div class="toolbar">
-        <div class="filters">
-          <button
-            v-for="item in filters"
-            :key="item.value"
-            :class="['btn', 'btn-ghost', { active: activeFilter === item.value }]"
-            type="button"
-            @click="selectFilter(item.value)"
-          >
-            {{ item.label }}
-          </button>
-        </div>
         <label class="page-size">
           <span>每页数量</span>
           <select :value="pageSize" @change="changePageSize(Number(($event.target as HTMLSelectElement).value))">
@@ -258,29 +219,17 @@ onMounted(() => {
 <style scoped>
 .toolbar {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   align-items: center;
   flex-wrap: wrap;
   margin-bottom: 12px;
 }
 
-.filters {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
 .error {
   margin-bottom: 8px;
   color: #b91c1c;
   font-weight: 700;
-}
-
-.btn.active {
-  background: linear-gradient(120deg, var(--color-primary), var(--color-secondary));
-  color: #fff;
-  border-color: transparent;
 }
 
 .page-size {
@@ -336,10 +285,6 @@ onMounted(() => {
 .task__status {
   font-weight: 700;
   text-transform: capitalize;
-}
-
-.pill.small {
-  padding: 4px 8px;
 }
 
 .status-ongoing {

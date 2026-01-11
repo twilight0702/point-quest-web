@@ -1,9 +1,9 @@
 import { request } from '../http'
-import type { PageParams, PageResult, Reward } from '../types'
+import type { Category, PageParams, PageResult, Reward } from '../types'
 
 export interface RewardQuery extends PageParams {
   keyword?: string
-  categoryId?: number
+  categoryIds?: number[]
   onlyInStock?: boolean
 }
 
@@ -25,6 +25,13 @@ export function searchRewards(params?: RewardQuery) {
     url: '/rewards/search',
     method: 'GET',
     params: withPageDefaults(params),
+  })
+}
+
+export function fetchRewardCategories() {
+  return request<{ categories: Category[] }>({
+    url: '/rewards/categories',
+    method: 'GET',
   })
 }
 

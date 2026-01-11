@@ -58,39 +58,6 @@ onMounted(loadSubmissions)
     <div class="section-title">
       <h2>积分中心</h2>
     </div>
-    <div class="grid grid-3">
-      <div class="card stat">
-        <div class="label">余额</div>
-        <div class="value">2,400 积分</div>
-        <p class="muted">积分账户 >= 0</p>
-      </div>
-      <div class="card stat">
-        <div class="label">最近变动</div>
-        <div class="value">+120 积分</div>
-        <p class="muted">来自提交记录</p>
-      </div>
-      <div class="card stat">
-        <div class="label">待审核</div>
-        <div class="value">2</div>
-        <p class="muted">提交待审核</p>
-      </div>
-    </div>
-    <div class="card">
-      <div class="section-title">
-        <h3>积分流水</h3>
-      </div>
-      <div class="ledger">
-        <div class="row" v-for="i in 4" :key="i">
-          <div class="delta positive">+180</div>
-          <div>
-            <div class="muted">2025-01-02 18:00</div>
-            <div>任务提交已通过</div>
-          </div>
-          <div class="muted">余额 2,400</div>
-        </div>
-      </div>
-    </div>
-
     <div class="card">
       <div class="section-title">
         <h3>我的提交</h3>
